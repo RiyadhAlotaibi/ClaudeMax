@@ -64,6 +64,10 @@
   .head .cm-h1 { margin: 12px 0 0; }
   .head .cm-lead { margin: 0; }
 
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 22px; border: 1px solid var(--cm-line); background: #0b0f0d; box-shadow: var(--cm-shadow-lg); }
+  .film-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 16px; font-size: 14.5px; color: var(--cm-muted); }
+  .film-links a { color: var(--cm-accent); }
+
   .skill { display: flex; flex-direction: column; gap: 10px; }
   .skill .tag { font: 600 12.5px var(--cm-mono); color: var(--cm-accent); }
   .skill h3 { margin: 0; font-size: 18px; }
@@ -120,7 +124,7 @@
       <span>ClaudeMax<small>by Riyadh AI</small></span>
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#skills">Skills</a><a href="#library">Library</a><a href="#themes">Themes</a><a href="#fonts">Fonts</a><a href="#care">PC care</a><a href="#limits">Limits</a>
+      <a href="#film">Film</a><a href="#skills">Skills</a><a href="#library">Library</a><a href="#themes">Themes</a><a href="#fonts">Fonts</a><a href="#care">PC care</a><a href="#limits">Limits</a>
     </nav>
     <div class="cm-row">
       <button class="cm-btn cm-btn-ghost cm-btn-sm" data-theme-switch>Theme</button>
@@ -156,6 +160,21 @@
       <div class="cm-kpi cm-reveal"><b id="lang-count" data-count="116">116</b><span>programming languages</span></div>
       <div class="cm-kpi cm-reveal"><b data-count="49">49</b><span>free fonts</span></div>
       <div class="cm-kpi cm-reveal"><b data-count="10">10</b><span>color themes</span></div>
+    </div>
+  </section>
+
+  <section class="cm-section" id="film" style="padding-top: 24px">
+    <div class="cm-container">
+      <div class="head">
+        <div><span class="cm-eyebrow">The film</span><h2 class="cm-h1">Watch it <em>build</em> a store</h2></div>
+        <p class="cm-lead cm-muted">Riyadh AI says hello, you ask for a luxury perfume store, and it gets designed, built and published to GitHub Pages in front of you. 47 seconds, in Arabic, made with Remotion.</p>
+      </div>
+      <div class="film cm-reveal">
+        <video controls playsinline preload="none" poster="assets/film-poster.jpg" width="1920" height="1080" aria-label="ClaudeMax film">
+          <source src="assets/claudemax-film-1080p.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="film-links"><span>1080p here, no sound.</span><a href="https://github.com/RiyadhAlotaibi/ClaudeMax/releases/download/film-v1/ClaudeMax-4K.mp4">Download the 4K version (3840x2160, 60 fps)</a></div>
     </div>
   </section>
 

@@ -13,7 +13,7 @@
 [![Playbooks](https://img.shields.io/badge/playbooks-841-22c9a0.svg)](library)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-0f1311.svg)](#التثبيت)
 
-[الموقع](https://riyadhalotaibi.github.io/ClaudeMax/) - [التثبيت](#التثبيت) - [الـ skills](#الـ-skills-الأساسية) - [المكتبة](#المكتبة) - [المساهمة](CONTRIBUTING.md)
+[الموقع](https://riyadhalotaibi.github.io/ClaudeMax/) - [الفيلم](#الفيلم) - [التثبيت](#التثبيت) - [الـ skills](#الـ-skills-الأساسية) - [المكتبة](#المكتبة) - [المساهمة](CONTRIBUTING.md)
 
 <img src="assets/site.jpg" width="900" alt="موقع ClaudeMax">
 
@@ -33,6 +33,14 @@
 - **49 خطا مجانيا**، منها 34 خطا عربيا (رقعة، وطابع مغربي، ونسخ، وكوفي، ونستعليق وغيرها)، وكل منها يُثبّت بأمر واحد.
 - **أدوات حقيقية، لا نصائح فقط**: سكربتات PowerShell لمكافحة الفيروسات والتحديثات والتنظيف، وسكربت للتحكم بالجهاز، ومولّد تقارير، ومثبّت خطوط، وقالب جاهز لبدء فيديو بـ Remotion، وقالب landing page.
 - **دعم الجهاز المشترك**: حساب Claude واحد، ومجلد وقواعد مستقلة لكل شخص.
+
+## الفيلم
+
+فيلم تعريفي مدته 47 ثانية تقريبا: يرحّب بك رياض الذكي، وتطلب منه متجر عطور فخما، فيصممه ويبنيه وينشره على GitHub Pages أمامك.
+
+[![فيلم ClaudeMax](assets/film-poster.jpg)](https://riyadhalotaibi.github.io/ClaudeMax/#film)
+
+[شاهده على الموقع](https://riyadhalotaibi.github.io/ClaudeMax/#film) - [حمّل نسخة 4K](<https://github.com/RiyadhAlotaibi/ClaudeMax/releases/download/film-v1/ClaudeMax-4K.mp4>) (3840x2160، و60 إطارا في الثانية، دون صوت)
 
 ## التثبيت
 
