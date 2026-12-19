@@ -4,30 +4,43 @@
   Copyright (c) 2026 Riyadh Alotaibi (https://github.com/RiyadhAlotaibi)
   Licensed under the MIT License. See LICENSE in the project root.
 -->
-<html lang="en" data-theme="night">
+<html lang="ar-u-nu-latn" dir="rtl" data-theme="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClaudeMax by Riyadh AI - the all-in-one skill pack for Claude</title>
-<meta name="description" content="20 core skills and 840+ playbooks for Claude Code: coding in 100+ languages, luxury web design, video, brand, fonts, PC care, browser and device control, reports and GitHub publishing. By Riyadh Alotaibi.">
-<meta property="og:title" content="ClaudeMax by Riyadh AI">
-<meta property="og:description" content="One install. A whole team inside Claude.">
+<title>ClaudeMax من Riyadh AI - حزمة الـ skills الشاملة لـ Claude</title>
+<meta name="description" content="20 skill أساسية وأكثر من 840 playbook لـ Claude Code: برمجة بأكثر من 100 لغة، ومواقع فاخرة، وفيديو، وهوية بصرية، وخطوط، وعناية بالجهاز، وتحكم بالمتصفح والجهاز، وتقارير، ونشر على GitHub. من تطوير Riyadh Alotaibi.">
+<meta property="og:title" content="ClaudeMax من Riyadh AI">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:description" content="تثبيت واحد، وفريق كامل داخل Claude.">
 <meta property="og:image" content="https://riyadhalotaibi.github.io/ClaudeMax/assets/og.png">
 <meta name="theme-color" content="#0f1311">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1311'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%23c8f58a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Alkalami&family=Reem+Kufi:wght@600&family=Lalezar&family=El+Messiri:wght@600&family=Noto+Nastaliq+Urdu:wght@600&family=Space+Grotesk:wght@500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Aref+Ruqaa:wght@700&family=Alkalami&family=Reem+Kufi:wght@600&family=Lalezar&family=El+Messiri:wght@600&family=Noto+Nastaliq+Urdu:wght@600&family=Space+Grotesk:wght@500&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/claudemax.css">
 <style>
   body { margin: 0; }
+  /* Arabic first: letter spacing and capitals would break the joined Arabic letters, and the
+     design system's :lang(ar) font rule must not replace the code and script fonts. */
+  /* Base type: Tajawal for text, thmanyah for headings. thmanyah's license does not allow hosting its
+     files, so headings use it only where it is installed on the visitor's device, and fall back to Tajawal. */
+  .cm { --cm-font-ar: Tajawal, 'IBM Plex Sans Arabic', system-ui, sans-serif; --cm-serif-ar: 'thmanyah serif display', 'thmanyah sans', Tajawal, serif; }
+  .font .sample.outline { height: 64px; width: 100%; background: currentColor; -webkit-mask: var(--src) right center / contain no-repeat; mask: var(--src) right center / contain no-repeat; }
+  .cm .cm-eyebrow { letter-spacing: 0; text-transform: none; font-size: 14.5px; }
+  .cm .greet { font-family: 'Aref Ruqaa', serif; }
+  .cm :is(.cmd code, .term-body .ltr, .care li b, .skill .tag) { font-family: var(--cm-mono); }
+  .cm .cm-kpi span { font-size: 15.5px; }
+  .cm :is(.cm-display, .cm-h1) { font-weight: 700; }
+  .cm .hero .cm-display { font-size: clamp(42px, 6vw, 80px); }
   .nav { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     background: color-mix(in srgb, var(--cm-bg) 74%, transparent); border-bottom: 1px solid var(--cm-line); }
   .nav .cm-container { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 18px; }
   .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
   .brand svg { width: 34px; height: 34px; }
   .brand small { display: block; font-weight: 500; font-size: 12px; color: var(--cm-muted); letter-spacing: .02em; }
-  .nav-links { display: flex; gap: 26px; font-size: 14.5px; color: var(--cm-ink-2); }
+  .nav-links { display: flex; gap: 24px; font-size: 15.5px; color: var(--cm-ink-2); }
   .nav-links a:hover { color: var(--cm-accent); }
   @media (max-width: 980px) { .nav-links { display: none; } }
 
@@ -38,7 +51,7 @@
   .greet { font-family: 'Aref Ruqaa', serif; font-size: clamp(26px, 3vw, 34px); color: var(--cm-accent); margin: 0 0 6px; }
 
   .install { margin-top: 34px; display: grid; gap: 10px; max-width: 560px; }
-  .cmd { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 14px;
+  .cmd { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; padding-inline: 18px 12px; border-radius: 14px;
     background: color-mix(in srgb, var(--cm-surface) 85%, transparent); border: 1px solid var(--cm-line); font: 14px/1.4 var(--cm-mono); }
   .cmd code { overflow-x: auto; white-space: nowrap; }
   .cmd code b { color: var(--cm-accent); font-weight: 600; }
@@ -53,6 +66,7 @@
   .term-body .ai { color: var(--cm-ink); }
   .term-body .ar { font-family: var(--cm-font-ar); direction: rtl; display: block; text-align: right; font-size: 16px; }
   .term-body .ok { color: var(--cm-accent); }
+  .term-body .ltr { direction: ltr; text-align: left; }
   .caret { display: inline-block; width: 8px; height: 17px; background: var(--cm-accent); vertical-align: -3px; animation: blink 1s steps(2) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
@@ -96,7 +110,7 @@
   .fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
   .font { padding: 22px; border-radius: 20px; background: var(--cm-surface); min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
   .font .sample { font-size: 38px; line-height: 1.5; direction: rtl; text-align: right; color: var(--cm-ink); }
-  .font .sample.lat { direction: ltr; text-align: left; }
+  .font .sample.lat { direction: ltr; text-align: right; }
   .font span { color: var(--cm-muted); font-size: 13px; }
 
   .care { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
@@ -119,15 +133,15 @@
 
 <header class="nav">
   <div class="cm-container">
-    <a class="brand" href="#top" aria-label="ClaudeMax home">
+    <a class="brand" href="#top" aria-label="الصفحة الرئيسية لـ ClaudeMax">
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--cm-surface-2)"/><path d="M16 44V20l16 14 16-14v24" fill="none" stroke="var(--cm-accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>ClaudeMax<small>by Riyadh AI</small></span>
+      <span>ClaudeMax<small>من Riyadh AI</small></span>
     </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#film">Film</a><a href="#skills">Skills</a><a href="#library">Library</a><a href="#themes">Themes</a><a href="#fonts">Fonts</a><a href="#care">PC care</a><a href="#limits">Limits</a>
+    <nav class="nav-links" aria-label="أقسام الصفحة">
+      <a href="#film">الفيلم</a><a href="#skills">الـ skills</a><a href="#library">المكتبة</a><a href="#themes">الثيمات</a><a href="#fonts">الخطوط</a><a href="#care">العناية بالجهاز</a><a href="#limits">الحدود</a>
     </nav>
     <div class="cm-row">
-      <button class="cm-btn cm-btn-ghost cm-btn-sm" data-theme-switch>Theme</button>
+      <button class="cm-btn cm-btn-ghost cm-btn-sm" data-theme-switch>الثيم</button>
       <a class="cm-btn cm-btn-accent cm-btn-sm" href="https://github.com/RiyadhAlotaibi/ClaudeMax">GitHub</a>
     </div>
   </div>
@@ -137,16 +151,16 @@
   <section class="hero cm-mesh">
     <div class="cm-container hero-grid">
       <div class="cm-stagger">
-        <p class="greet cm-reveal" lang="ar" dir="rtl" style="text-align:left">ياهلا والله، معاك رياض الذكي</p>
-        <span class="cm-eyebrow cm-reveal">The all-in-one skill pack for Claude</span>
-        <h1 class="cm-display cm-reveal">One install. A whole <em>team</em> inside Claude.</h1>
-        <p class="cm-lead cm-reveal">Coding in 100+ languages, luxury websites, video, brand, 49 fonts, 10 themes, PC care, browser and device control, clean reports and GitHub publishing. Claude reads what you want and gets it done.</p>
+        <p class="greet cm-reveal">ياهلا والله، معاك رياض الذكي</p>
+        <span class="cm-eyebrow cm-reveal">حزمة الـ skills الشاملة لـ Claude</span>
+        <h1 class="cm-display cm-reveal">تثبيت واحد، و<em>فريق</em> كامل داخل Claude.</h1>
+        <p class="cm-lead cm-reveal">برمجة بأكثر من 100 لغة، ومواقع فاخرة، وفيديو، وهوية بصرية، و49 خطا، و10 ثيمات، وعناية بالجهاز، وتحكم بالمتصفح والجهاز، وتقارير مرتبة، ونشر على GitHub. يفهم Claude ما تريد وينجزه.</p>
         <div class="install cm-reveal">
-          <div class="cmd"><code><b>/plugin</b> marketplace add RiyadhAlotaibi/ClaudeMax</code><button class="copy" data-copy="/plugin marketplace add RiyadhAlotaibi/ClaudeMax">Copy</button></div>
-          <div class="cmd"><code><b>/plugin</b> install claudemax@riyadh-ai</code><button class="copy" data-copy="/plugin install claudemax@riyadh-ai">Copy</button></div>
+          <div class="cmd"><code dir="ltr"><b>/plugin</b> marketplace add RiyadhAlotaibi/ClaudeMax</code><button class="copy" data-copy="/plugin marketplace add RiyadhAlotaibi/ClaudeMax">نسخ</button></div>
+          <div class="cmd"><code dir="ltr"><b>/plugin</b> install claudemax@riyadh-ai</code><button class="copy" data-copy="/plugin install claudemax@riyadh-ai">نسخ</button></div>
         </div>
       </div>
-      <div class="cm-card cm-glass term cm-reveal" aria-label="Example session">
+      <div class="cm-card cm-glass term cm-reveal" aria-label="مثال على جلسة">
         <div class="term-bar"><i></i><i></i><i></i></div>
         <div class="term-body" id="term"></div>
       </div>
@@ -155,34 +169,34 @@
 
   <section class="cm-section" style="padding-block: 56px">
     <div class="cm-container stats cm-stagger">
-      <div class="cm-kpi cm-reveal"><b data-count="20">20</b><span>core skills</span></div>
-      <div class="cm-kpi cm-reveal"><b id="pb-count" data-count="841">841</b><span>playbooks</span></div>
-      <div class="cm-kpi cm-reveal"><b id="lang-count" data-count="116">116</b><span>programming languages</span></div>
-      <div class="cm-kpi cm-reveal"><b data-count="49">49</b><span>free fonts</span></div>
-      <div class="cm-kpi cm-reveal"><b data-count="10">10</b><span>color themes</span></div>
+      <div class="cm-kpi cm-reveal"><b data-count="20">20</b><span>skill أساسية</span></div>
+      <div class="cm-kpi cm-reveal"><b id="pb-count" data-count="841">841</b><span>playbook</span></div>
+      <div class="cm-kpi cm-reveal"><b id="lang-count" data-count="116">116</b><span>لغة برمجة</span></div>
+      <div class="cm-kpi cm-reveal"><b data-count="49">49</b><span>خطا مجانيا</span></div>
+      <div class="cm-kpi cm-reveal"><b data-count="10">10</b><span>ثيمات لونية</span></div>
     </div>
   </section>
 
   <section class="cm-section" id="film" style="padding-top: 24px">
     <div class="cm-container">
       <div class="head">
-        <div><span class="cm-eyebrow">The film</span><h2 class="cm-h1">Watch it <em>build</em> a store</h2></div>
-        <p class="cm-lead cm-muted">Riyadh AI says hello, you ask for a luxury perfume store, and it gets designed, built and published to GitHub Pages in front of you. 47 seconds, in Arabic, made with Remotion.</p>
+        <div><span class="cm-eyebrow">الفيلم</span><h2 class="cm-h1">شاهده <em>يبني</em> متجرا</h2></div>
+        <p class="cm-lead cm-muted">يرحّب بك رياض الذكي، وتطلب منه متجر عطور فخما، فيصممه ويبنيه وينشره على GitHub Pages أمامك. 47 ثانية بالعربية، صُنع بـ Remotion.</p>
       </div>
       <div class="film cm-reveal">
-        <video controls playsinline preload="none" poster="assets/film-poster.jpg" width="1920" height="1080" aria-label="ClaudeMax film">
+        <video controls playsinline preload="none" poster="assets/film-poster.jpg" width="1920" height="1080" aria-label="فيلم ClaudeMax">
           <source src="assets/claudemax-film-1080p.mp4" type="video/mp4">
         </video>
       </div>
-      <div class="film-links"><span>1080p here, no sound.</span><a href="https://github.com/RiyadhAlotaibi/ClaudeMax/releases/download/film-v1/ClaudeMax-4K.mp4">Download the 4K version (3840x2160, 60 fps)</a></div>
+      <div class="film-links"><span>هنا نسخة 1080p، دون صوت.</span><a href="https://github.com/RiyadhAlotaibi/ClaudeMax/releases/download/film-v1/ClaudeMax-4K.mp4">حمّل نسخة 4K (3840x2160، و60 إطارا في الثانية)</a></div>
     </div>
   </section>
 
   <section class="cm-section" id="skills" style="padding-top: 40px">
     <div class="cm-container">
       <div class="head">
-        <div><span class="cm-eyebrow">Core skills</span><h2 class="cm-h1">Twenty experts, <em>one</em> router</h2></div>
-        <p class="cm-lead cm-muted">The <code>max</code> skill reads your request, picks the right experts and pulls the right playbook. You just say what you want.</p>
+        <div><span class="cm-eyebrow">الـ skills الأساسية</span><h2 class="cm-h1">عشرون خبيرا، و<em>router</em> واحد</h2></div>
+        <p class="cm-lead cm-muted">الـ skill المسماة <code>max</code> تقرأ طلبك، وتختار الخبراء المناسبين، وتجلب الـ playbook المناسب. أنت تقول ما تريد فقط.</p>
       </div>
       <div class="cm-grid cm-stagger" id="skill-grid" style="--cm-min: 250px"></div>
     </div>
@@ -191,11 +205,11 @@
   <section class="cm-section cm-surface" id="library" style="border-radius: 0">
     <div class="cm-container">
       <div class="head">
-        <div><span class="cm-eyebrow">The library</span><h2 class="cm-h1">Search every <em>playbook</em></h2></div>
-        <p class="cm-lead cm-muted">Step by step recipes with commands, pitfalls and a done checklist. Claude searches them for you; you can browse them here.</p>
+        <div><span class="cm-eyebrow">المكتبة</span><h2 class="cm-h1">ابحث في كل <em>playbook</em></h2></div>
+        <p class="cm-lead cm-muted">وصفات عمل خطوة بخطوة، فيها الأوامر والأخطاء الشائعة وقائمة تحقق للإنجاز. يبحث Claude فيها نيابة عنك، وتستطيع تصفحها هنا. محتوى الـ playbooks نفسه مكتوب بالإنجليزية.</p>
       </div>
-      <div class="search"><input id="q" type="search" placeholder="Try: rust cli, stripe checkout, arabic landing, ransomware, reels..." aria-label="Search playbooks" autocomplete="off"></div>
-      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+      <div class="search"><input id="q" type="search" dir="auto" placeholder="جرّب: rust cli، أو stripe checkout، أو arabic landing، أو reels..." aria-label="ابحث في الـ playbooks" autocomplete="off"></div>
+      <div class="chips" id="chips" role="group" aria-label="الفئات"></div>
       <div class="results" id="results" aria-live="polite"></div>
       <p class="count" id="count"></p>
     </div>
@@ -204,8 +218,8 @@
   <section class="cm-section" id="themes">
     <div class="cm-container">
       <div class="head">
-        <div><span class="cm-eyebrow">Design system</span><h2 class="cm-h1">Ten themes, <em>waves</em> included</h2></div>
-        <p class="cm-lead cm-muted">Click one. This page switches live, the same way your sites will.</p>
+        <div><span class="cm-eyebrow">نظام التصميم</span><h2 class="cm-h1">عشرة ثيمات، و<em>الموجات</em> معها</h2></div>
+        <p class="cm-lead cm-muted">اضغط على أي ثيم، وتتغير هذه الصفحة فورا، كما ستتغير مواقعك.</p>
       </div>
       <div class="themes" id="theme-grid"></div>
     </div>
@@ -214,22 +228,25 @@
   <section class="cm-section" id="fonts" style="padding-top: 0">
     <div class="cm-container">
       <div class="head">
-        <div><span class="cm-eyebrow">Font pack</span><h2 class="cm-h1">Ruqaa to <em>Grotesk</em></h2></div>
-        <p class="cm-lead cm-muted">34 Arabic and 15 Latin fonts, all free to use. One command installs them on Windows, macOS or Linux.</p>
+        <div><span class="cm-eyebrow">حزمة الخطوط</span><h2 class="cm-h1">من الرقعة إلى <em>Grotesk</em></h2></div>
+        <p class="cm-lead cm-muted">34 خطا عربيا و15 خطا لاتينيا، كلها مجانية الاستخدام. أمر واحد يثبّتها على Windows أو macOS أو Linux.</p>
       </div>
       <div class="fonts">
-        <div class="font"><div class="sample" style="font-family:'Aref Ruqaa'">رياض الذكي</div><span>Aref Ruqaa, Ruqaa</span></div>
-        <div class="font"><div class="sample" style="font-family:'Alkalami'; font-size: 30px; line-height: 2.1">رياض الذكي</div><span>Alkalami, Maghribi style</span></div>
-        <div class="font"><div class="sample" style="font-family:'Amiri'">رياض الذكي</div><span>Amiri, Naskh</span></div>
-        <div class="font"><div class="sample" style="font-family:'Reem Kufi'">رياض الذكي</div><span>Reem Kufi, Kufi</span></div>
-        <div class="font"><div class="sample" style="font-family:'Noto Nastaliq Urdu'; font-size: 30px">رياض الذكي</div><span>Noto Nastaliq, Persian and Urdu</span></div>
-        <div class="font"><div class="sample" style="font-family:'El Messiri'">رياض الذكي</div><span>El Messiri, display</span></div>
-        <div class="font"><div class="sample" style="font-family:'Lalezar'">رياض الذكي</div><span>Lalezar, bold display</span></div>
-        <div class="font"><div class="sample" style="font-family:'IBM Plex Sans Arabic'; font-weight:600">رياض الذكي</div><span>IBM Plex Sans Arabic, everyday</span></div>
-        <div class="font"><div class="sample lat" style="font-family:'Instrument Serif'"><i>ClaudeMax</i></div><span>Instrument Serif, the RiyadhShop display</span></div>
-        <div class="font"><div class="sample lat" style="font-family:'Space Grotesk'">ClaudeMax</div><span>Space Grotesk, tech</span></div>
-        <div class="font"><div class="sample lat" style="font-family:'JetBrains Mono'; font-size: 30px">ClaudeMax()</div><span>JetBrains Mono, code</span></div>
-        <div class="font"><div class="sample lat" style="font-family:'Inter'; font-weight: 700">ClaudeMax</div><span>Inter, interfaces</span></div>
+        <div class="font"><div class="sample" style="font-family:'Aref Ruqaa'">رياض الذكي</div><span>Aref Ruqaa، رقعة</span></div>
+        <div class="font"><div class="sample" style="font-family:'Alkalami'; font-size: 30px; line-height: 2.1">رياض الذكي</div><span>Alkalami، طابع غرب أفريقي</span></div>
+        <div class="font"><div class="sample" style="font-family:'Amiri'">رياض الذكي</div><span>Amiri، نسخ</span></div>
+        <div class="font"><div class="sample" style="font-family:'Reem Kufi'">رياض الذكي</div><span>Reem Kufi، كوفي</span></div>
+        <div class="font"><div class="sample" style="font-family:'Noto Nastaliq Urdu'; font-size: 30px">رياض الذكي</div><span>Noto Nastaliq، فارسي وأردو</span></div>
+        <div class="font"><div class="sample" style="font-family:'El Messiri'">رياض الذكي</div><span>El Messiri، للعناوين</span></div>
+        <div class="font"><div class="sample" style="font-family:'Lalezar'">رياض الذكي</div><span>Lalezar، للعناوين العريضة</span></div>
+        <div class="font"><div class="sample" style="font-family:'Tajawal'; font-weight:700">رياض الذكي</div><span>Tajawal، خط الموقع الأساسي</span></div>
+        <div class="font"><div class="sample outline" role="img" aria-label="رياض الذكي بخط thmanyah sans" style="--src:url(assets/font-thmanyah-sans.svg)"></div><span>thmanyah sans، من ثمانية</span></div>
+        <div class="font"><div class="sample outline" role="img" aria-label="رياض الذكي بخط thmanyah serif display" style="--src:url(assets/font-thmanyah-serif.svg)"></div><span>thmanyah serif display، للعناوين</span></div>
+        <div class="font"><div class="sample" style="font-family:'IBM Plex Sans Arabic'; font-weight:600">رياض الذكي</div><span>IBM Plex Sans Arabic، للاستخدام اليومي</span></div>
+        <div class="font"><div class="sample lat" style="font-family:'Instrument Serif'"><i>ClaudeMax</i></div><span>Instrument Serif، خط عناوين RiyadhShop</span></div>
+        <div class="font"><div class="sample lat" style="font-family:'Space Grotesk'">ClaudeMax</div><span>Space Grotesk، تقني</span></div>
+        <div class="font"><div class="sample lat" style="font-family:'JetBrains Mono'; font-size: 30px">ClaudeMax()</div><span>JetBrains Mono، للكود</span></div>
+        <div class="font"><div class="sample lat" style="font-family:'Inter'; font-weight: 700">ClaudeMax</div><span>Inter، للواجهات</span></div>
       </div>
     </div>
   </section>
@@ -237,17 +254,17 @@
   <section class="cm-section cm-surface" id="care" style="border-radius: 0">
     <div class="cm-container care">
       <div>
-        <span class="cm-eyebrow">PC care</span>
-        <h2 class="cm-h1">It checks first. It <em>asks</em> before it touches.</h2>
-        <p class="cm-lead cm-muted">Antivirus scans, Windows Update, app updates, storage cleanup and file scanning, as fast PowerShell scripts. Every script reports by default and changes nothing until you say yes.</p>
+        <span class="cm-eyebrow">العناية بالجهاز</span>
+        <h2 class="cm-h1">يفحص أولا، و<em>يستأذنك</em> قبل أي تغيير.</h2>
+        <p class="cm-lead cm-muted">فحص الفيروسات، وتحديثات Windows، وتحديث التطبيقات، وتنظيف المساحة، وفحص الملفات، في سكربتات PowerShell سريعة. كل سكربت يكتفي بالتقرير افتراضيا، ولا يغيّر شيئا حتى توافق.</p>
       </div>
       <ul class="cm-stagger">
-        <li class="cm-reveal"><b>pc-health</b><span>Disks, memory, antivirus, firewall, updates, startup, a score out of 100</span></li>
-        <li class="cm-reveal"><b>av-scan</b><span>Defender status, signature update, quick, full or folder scan</span></li>
-        <li class="cm-reveal"><b>win-update</b><span>List and install Windows updates</span></li>
-        <li class="cm-reveal"><b>app-update</b><span>Every app with an update, through winget</span></li>
-        <li class="cm-reveal"><b>storage-clean</b><span>Temp, caches, recycle bin, dumps, dev caches, measured first</span></li>
-        <li class="cm-reveal"><b>scan-files</b><span>Hash, signature, Defender and VirusTotal, uploads only with consent</span></li>
+        <li class="cm-reveal"><b>pc-health</b><span>الأقراص، والذاكرة، ومكافحة الفيروسات، والجدار الناري، والتحديثات، وبرامج بدء التشغيل، ودرجة من 100</span></li>
+        <li class="cm-reveal"><b>av-scan</b><span>حالة Defender، وتحديث التعريفات، وفحص سريع أو كامل أو لمجلد محدد</span></li>
+        <li class="cm-reveal"><b>win-update</b><span>عرض تحديثات Windows وتثبيتها</span></li>
+        <li class="cm-reveal"><b>app-update</b><span>كل تطبيق له تحديث، عبر winget</span></li>
+        <li class="cm-reveal"><b>storage-clean</b><span>الملفات المؤقتة، والـ cache، وسلة المحذوفات، وملفات الأعطال، وcache أدوات التطوير، مع قياس حجمها أولا</span></li>
+        <li class="cm-reveal"><b>scan-files</b><span>الـ hash، والتوقيع، وDefender، وVirusTotal، ولا يرفع أي ملف إلا بموافقتك</span></li>
       </ul>
     </div>
   </section>
@@ -255,15 +272,15 @@
   <section class="cm-section" id="limits">
     <div class="cm-container">
       <div class="head">
-        <div><span class="cm-eyebrow">Honest limits</span><h2 class="cm-h1">What it will <em>not</em> pretend</h2></div>
+        <div><span class="cm-eyebrow">حدود بصراحة</span><h2 class="cm-h1">ما <em>لا</em> يدّعيه</h2></div>
       </div>
       <div class="limits cm-stagger">
-        <div class="cm-card cm-reveal"><b>It is still Claude</b><p>ClaudeMax gives Claude methods, recipes and tools. It makes Claude faster and more consistent, not a different mind.</p></div>
-        <div class="cm-card cm-reveal"><b>Parallel work has a ceiling</b><p>Squad mode splits big jobs across many subagents, but the host decides how many run at once.</p></div>
-        <div class="cm-card cm-reveal"><b>Your sign-ins stay yours</b><p>It never types passwords or codes. When a site needs you, it asks you to sign in and waits.</p></div>
-        <div class="cm-card cm-reveal"><b>Licensed fonts are not bundled</b><p>Claude's own font and Arial are commercial. Free look-alikes are included and labeled as such.</p></div>
-        <div class="cm-card cm-reveal"><b>Playbooks age</b><p>Tools change. Each playbook flags version risks, and contributions keep them fresh.</p></div>
-        <div class="cm-card cm-reveal"><b>PC tools are Windows first</b><p>The PowerShell scripts target Windows 10 and 11. macOS and Linux get the same rules with native commands.</p></div>
+        <div class="cm-card cm-reveal"><b>يبقى Claude هو Claude</b><p>يعطي ClaudeMax لـ Claude طرق عمل ووصفات وأدوات. يجعله أسرع وأكثر ثباتا، لكنه لا يغيّر طريقة تفكيره.</p></div>
+        <div class="cm-card cm-reveal"><b>للعمل المتوازي سقف</b><p>وضع الفريق يوزّع المهام الكبيرة على subagents كثيرة، لكن البيئة المضيفة هي التي تحدد كم منها يعمل في وقت واحد.</p></div>
+        <div class="cm-card cm-reveal"><b>تسجيل دخولك يبقى لك</b><p>لا يكتب كلمات المرور ولا رموز التحقق أبدا. إذا احتاجك موقع، يطلب منك تسجيل الدخول وينتظرك.</p></div>
+        <div class="cm-card cm-reveal"><b>الخطوط المرخّصة غير مضمّنة</b><p>خط Claude نفسه وخط Arial تجاريان. الحزمة فيها بدائل مجانية مشابهة، ومكتوب عليها أنها بدائل.</p></div>
+        <div class="cm-card cm-reveal"><b>الـ playbooks تتقادم</b><p>الأدوات تتغير. كل playbook ينبّه إلى ما قد يختلف بين الإصدارات، والمساهمات تبقيها محدّثة.</p></div>
+        <div class="cm-card cm-reveal"><b>أدوات الجهاز لـ Windows أولا</b><p>سكربتات PowerShell مصممة لـ Windows 10 و11، أما macOS وLinux فلهما القواعد نفسها بأوامرهما الأصلية.</p></div>
       </div>
     </div>
   </section>
@@ -271,10 +288,10 @@
   <div class="cm-wave is-moving" aria-hidden="true"></div>
   <section class="cm-section cm-flow closing">
     <div class="cm-container">
-      <span class="cm-eyebrow" style="color: var(--cm-on-accent)">Free and open source</span>
-      <h2 class="cm-display" style="color: var(--cm-on-accent)">Install it. Then just <em style="color: inherit">ask</em>.</h2>
+      <span class="cm-eyebrow" style="color: var(--cm-on-accent)">مجاني ومفتوح المصدر</span>
+      <h2 class="cm-display" style="color: var(--cm-on-accent)">ثبّته، ثم <em style="color: inherit">اطلب</em> فقط.</h2>
       <div class="cm-row" style="justify-content:center">
-        <a class="cm-btn cm-magnetic" href="https://github.com/RiyadhAlotaibi/ClaudeMax">Get ClaudeMax on GitHub</a>
+        <a class="cm-btn cm-magnetic" href="https://github.com/RiyadhAlotaibi/ClaudeMax">حمّل ClaudeMax من GitHub</a>
       </div>
     </div>
   </section>
@@ -282,49 +299,49 @@
 
 <footer>
   <div class="cm-container">
-    <span>Copyright 2026 <a href="https://github.com/RiyadhAlotaibi">Riyadh Alotaibi</a>. MIT License.</span>
-    <span><a href="https://github.com/RiyadhAlotaibi/ClaudeMax">Source</a> - <a href="https://github.com/RiyadhAlotaibi/ClaudeMax/blob/main/CONTRIBUTING.md">Contribute a playbook</a></span>
+    <span>حقوق النشر 2026 <a href="https://github.com/RiyadhAlotaibi">Riyadh Alotaibi</a>. رخصة MIT.</span>
+    <span><a href="https://github.com/RiyadhAlotaibi/ClaudeMax">الكود المصدري</a> - <a href="https://github.com/RiyadhAlotaibi/ClaudeMax/blob/main/CONTRIBUTING.md">ساهم بـ playbook</a></span>
   </div>
 </footer>
 
 <script src="assets/claudemax.js" defer></script>
 <script>
   const SKILLS = [
-    ['max', 'The router', 'Reads intent, picks the experts and playbooks, keeps the quality bar.'],
-    ['setup', 'First run', 'Greets you, looks around, asks one question, sets everything up.'],
-    ['profiles', 'Shared computer', 'A folder and rules per person on one Claude account.'],
-    ['code', 'Code mastery', 'Understand fast, build in tight loops, squad mode for big jobs.'],
-    ['languages', '116 languages', 'Assembly to TypeScript, plus 8 spoken languages.'],
-    ['ideas', 'Idea engine', 'Twenty distinct ideas, scored, with the winner developed.'],
-    ['web', 'Websites', 'RiyadhShop-grade pages, stores and dashboards.'],
-    ['design-system', 'House style', 'Tokens, 10 themes, waves, glass, motion helpers.'],
-    ['animation', 'Luxury motion', 'Reveals, shimmer, scroll scenes, view transitions.'],
-    ['video', 'Video', 'Remotion promos in 3 formats, FFmpeg recipes, captions.'],
-    ['brand', 'Brand and ads', 'Logos in SVG, palettes, social kits, brand guides.'],
-    ['fonts', 'Font pack', '49 free fonts with CSS and one-command install.'],
-    ['reports', 'Reports', 'Markdown or JSON to a beautiful HTML page and PDF.'],
-    ['pc-care', 'PC care', 'Antivirus, updates, cleanup, file scans, health score.'],
-    ['device', 'Device control', 'Apps, windows, screenshots, clipboard, in one script.'],
-    ['browser', 'Browser control', 'Drive the browser and check sign-ins before work.'],
-    ['github', 'GitHub publishing', 'Repo, README, CI, Pages, topics, verified green.'],
-    ['security', 'Security', 'Headers, CSP, rate limits, injection and XSS defense.'],
-    ['edit', 'Precise edits', 'Change exactly what you asked, in any file type.'],
-    ['library', 'The library', '840+ playbooks, searchable in English and Arabic.'],
+    ['max', 'الـ router', 'يفهم المطلوب، ويختار الخبراء والـ playbooks، ويحافظ على مستوى الجودة.'],
+    ['setup', 'التشغيل الأول', 'يرحّب بك، ويتعرف على جهازك، ويسأل سؤالا واحدا، ثم يجهّز كل شيء.'],
+    ['profiles', 'الجهاز المشترك', 'مجلد وقواعد لكل شخص على حساب Claude واحد.'],
+    ['code', 'إتقان البرمجة', 'يفهم بسرعة، ويعمل على دورات قصيرة، ويوزّع المهام الكبيرة على فريق.'],
+    ['languages', '116 لغة برمجة', 'من Assembly إلى TypeScript، ومعها 8 لغات بشرية.'],
+    ['ideas', 'محرك الأفكار', 'عشرون فكرة مختلفة مع تقييمها، ثم تطوير الفكرة الفائزة.'],
+    ['web', 'المواقع', 'صفحات ومتاجر ولوحات تحكم بمستوى RiyadhShop.'],
+    ['design-system', 'هوية التصميم', 'Tokens، و10 ثيمات، وموجات، وزجاج، وأدوات للحركة.'],
+    ['animation', 'حركة فاخرة', 'ظهور تدريجي، ولمعان، ومشاهد مع التمرير، وview transitions.'],
+    ['video', 'الفيديو', 'إعلانات Remotion بثلاثة مقاسات، ووصفات FFmpeg، وترجمة نصية.'],
+    ['brand', 'الهوية والإعلانات', 'شعارات SVG، ولوحات ألوان، وحزم لمنصات التواصل الاجتماعي، وأدلة هوية.'],
+    ['fonts', 'حزمة الخطوط', '49 خطا مجانيا مع CSS، وتثبيت بأمر واحد.'],
+    ['reports', 'التقارير', 'من Markdown أو JSON إلى صفحة HTML أنيقة وملف PDF.'],
+    ['pc-care', 'العناية بالجهاز', 'مكافحة الفيروسات، والتحديثات، والتنظيف، وفحص الملفات، ودرجة لصحة الجهاز.'],
+    ['device', 'التحكم بالجهاز', 'التطبيقات، والنوافذ، ولقطات الشاشة، والحافظة، في سكربت واحد.'],
+    ['browser', 'التحكم بالمتصفح', 'يقود المتصفح، ويتأكد من تسجيل الدخول قبل أن يبدأ.'],
+    ['github', 'النشر على GitHub', 'الريبو، وREADME، وCI، وPages، والـ topics، مع التأكد من نجاح كل الفحوص.'],
+    ['security', 'الحماية', 'Headers، وCSP، وحدود الطلبات، والحماية من injection وXSS.'],
+    ['edit', 'تعديل دقيق', 'يغيّر ما طلبته بالضبط، في أي نوع ملف.'],
+    ['library', 'المكتبة', 'أكثر من 840 playbook، والبحث فيها بالعربية والإنجليزية.'],
   ];
   document.getElementById('skill-grid').innerHTML = SKILLS.map(([id, t, d]) =>
-    `<article class="cm-card skill cm-reveal"><span class="tag">claudemax:${id}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+    `<article class="cm-card skill cm-reveal"><span class="tag"><bdi>claudemax:${id}</bdi></span><h3>${t}</h3><p>${d}</p></article>`).join('');
 
   const THEMES = [
-    ['shop', 'Shop', 'RiyadhShop ivory', 'linear-gradient(135deg,#f3ece2,#a47e4f)'],
-    ['night', 'Night', 'Riyadh green', 'linear-gradient(135deg,#0f1311,#22c9a0,#c8f58a)'],
-    ['gold', 'Gold', 'Champagne', 'linear-gradient(135deg,#a67c1a,#d4af37,#f6e27a)'],
-    ['royal-gold', 'Royal gold', 'Gold on velvet', 'linear-gradient(135deg,#0c0a07,#3a2c10,#d4af37)'],
-    ['rose', 'Rose', 'Soft pink', 'linear-gradient(135deg,#b83c60,#e86f92,#f7b9ca)'],
-    ['emerald', 'Emerald', 'Jewel green', 'linear-gradient(135deg,#064e3b,#0f7a55,#34c48b)'],
-    ['mint', 'Mint', 'Fresh', 'linear-gradient(135deg,#1a9a74,#3fd0a1,#b4f2d9)'],
-    ['grape', 'Grape', 'Dark grape', 'linear-gradient(135deg,#140a14,#5e1a52,#b04ca0)'],
-    ['soft-dark', 'Soft dark', 'Calm night', 'linear-gradient(135deg,#1e2126,#3d4450,#9cc8ff)'],
-    ['noir', 'Noir', 'Pure black', 'linear-gradient(135deg,#050505,#262626,#a47e4f)'],
+    ['shop', 'Shop', 'عاجي RiyadhShop', 'linear-gradient(135deg,#f3ece2,#a47e4f)'],
+    ['night', 'Night', 'أخضر رياض', 'linear-gradient(135deg,#0f1311,#22c9a0,#c8f58a)'],
+    ['gold', 'Gold', 'شمبانيا', 'linear-gradient(135deg,#a67c1a,#d4af37,#f6e27a)'],
+    ['royal-gold', 'Royal Gold', 'ذهب على مخمل', 'linear-gradient(135deg,#0c0a07,#3a2c10,#d4af37)'],
+    ['rose', 'Rose', 'وردي ناعم', 'linear-gradient(135deg,#b83c60,#e86f92,#f7b9ca)'],
+    ['emerald', 'Emerald', 'أخضر الزمرد', 'linear-gradient(135deg,#064e3b,#0f7a55,#34c48b)'],
+    ['mint', 'Mint', 'نعناعي منعش', 'linear-gradient(135deg,#1a9a74,#3fd0a1,#b4f2d9)'],
+    ['grape', 'Grape', 'عنبي داكن', 'linear-gradient(135deg,#140a14,#5e1a52,#b04ca0)'],
+    ['soft-dark', 'Soft Dark', 'ليل هادئ', 'linear-gradient(135deg,#1e2126,#3d4450,#9cc8ff)'],
+    ['noir', 'Noir', 'أسود خالص', 'linear-gradient(135deg,#050505,#262626,#a47e4f)'],
   ];
   const tg = document.getElementById('theme-grid');
   tg.innerHTML = THEMES.map(([id, n, d, g]) => `<button class="swatch" data-theme-switch="${id}" style="background-image:${g}">${n}<small>${d}</small></button>`).join('');
@@ -336,18 +353,18 @@
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.copy'); if (!b) return;
-    navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+    navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'تم النسخ'; setTimeout(() => (b.textContent = 'نسخ'), 1600); });
   });
 
   // Typed example session
   const lines = [
-    ['me', '> /plugin install claudemax@riyadh-ai'],
-    ['ok', 'Installed claudemax 1.0.0'],
+    ['me ltr', '> /plugin install claudemax@riyadh-ai'],
+    ['ok ltr', 'Installed claudemax 1.0.0'],
     ['ar ai', 'ياهلا والله، معاك رياض الذكي'],
-    ['ai', 'What should I take care of first?'],
-    ['me', '> build a perfume store in royal gold and put it on GitHub'],
-    ['ai', 'Building with claudemax:web, theme royal-gold, fonts luxury-ar.'],
-    ['ai', 'GitHub: signed in as you. Publishing after the tests pass.'],
+    ['ar ai', 'كيف تبيني أساعدك؟ نبرمج اليوم؟'],
+    ['ar me', '> ابنِ لي متجر عطور بثيم royal-gold وارفعه على GitHub'],
+    ['ar ai', 'أبشر. أشتغل عليه بـ claudemax:web، وثيم royal-gold، وخطوط luxury-ar.'],
+    ['ar ai', 'GitHub: أنت مسجّل دخولك. أنشره بعد ما تنجح الاختبارات.'],
   ];
   const term = document.getElementById('term');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -362,7 +379,7 @@
   })();
 
   // Library search over library.json (built from library/index.json)
-  const LABELS = { languages: 'Languages', databases: 'Databases', 'web-design': 'Web design', animation: 'Animation', video: 'Video', 'brand-design': 'Brand', typography: 'Typography', backend: 'Backend', apps: 'Apps', security: 'Security', quality: 'Quality', 'ai-agents': 'AI agents', ideas: 'Ideas', devops: 'DevOps', github: 'GitHub', 'pc-care': 'PC care', automation: 'Automation', productivity: 'Productivity', reports: 'Reports', ecommerce: 'E-commerce' };
+  const LABELS = { languages: 'لغات البرمجة', databases: 'قواعد البيانات', 'web-design': 'تصميم الويب', animation: 'الحركة والأنيميشن', video: 'الفيديو', 'brand-design': 'تصميم الهويات', typography: 'الخطوط والطباعة', backend: 'Backend', apps: 'التطبيقات', security: 'الأمن', quality: 'الجودة', 'ai-agents': 'وكلاء الذكاء الاصطناعي', ideas: 'الأفكار', devops: 'DevOps', github: 'GitHub', 'pc-care': 'العناية بالجهاز', automation: 'الأتمتة', productivity: 'الإنتاجية', reports: 'التقارير', ecommerce: 'التجارة الإلكترونية' };
   let items = [], cat = 'all';
   const q = document.getElementById('q'), res = document.getElementById('results'), count = document.getElementById('count'), chips = document.getElementById('chips');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -387,8 +404,8 @@
         return hits ? [hits * 10 + score, it] : null;
       }).filter(Boolean).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
     }
-    res.innerHTML = list.slice(0, 30).map((it) => `<a class="result" href="https://github.com/RiyadhAlotaibi/ClaudeMax/blob/main/${esc(it.path)}"><b>${esc(it.title)}</b><span>${esc(it.summary)}</span><small>${esc(it.id)}</small></a>`).join('');
-    count.textContent = `${list.length} of ${items.length} playbooks${list.length > 30 ? ', showing the first 30' : ''}`;
+    res.innerHTML = list.slice(0, 30).map((it) => `<a class="result" dir="ltr" lang="en" href="https://github.com/RiyadhAlotaibi/ClaudeMax/blob/main/${esc(it.path)}"><b>${esc(it.title)}</b><span>${esc(it.summary)}</span><small>${esc(it.id)}</small></a>`).join('');
+    count.textContent = `${list.length} من ${items.length} playbook${list.length > 30 ? '، وتظهر أول 30 منها' : ''}`;
   }
   fetch('library.json').then((r) => r.json()).then((data) => {
     items = data.items;
@@ -396,9 +413,9 @@
     const lc = items.filter((i) => i.category === 'languages').length;
     if (lc) { const l = document.getElementById('lang-count'); l.dataset.count = lc; l.textContent = lc; }
     const cats = ['all', ...Object.keys(data.categories)];
-    chips.innerHTML = cats.map((c) => `<button class="chip" data-cat="${c}" aria-pressed="${c === 'all'}">${c === 'all' ? 'All' : (LABELS[c] || c)} <span class="cm-muted">${c === 'all' ? data.count : data.categories[c]}</span></button>`).join('');
+    chips.innerHTML = cats.map((c) => `<button class="chip" data-cat="${c}" aria-pressed="${c === 'all'}"><bdi>${c === 'all' ? 'الكل' : (LABELS[c] || c)}</bdi> <span class="cm-muted">${c === 'all' ? data.count : data.categories[c]}</span></button>`).join('');
     render();
-  }).catch(() => { count.textContent = 'The library index could not be loaded.'; });
+  }).catch(() => { count.textContent = 'تعذّر تحميل فهرس المكتبة.'; });
   chips.addEventListener('click', (e) => {
     const b = e.target.closest('.chip'); if (!b) return;
     cat = b.dataset.cat; chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b)); render();
