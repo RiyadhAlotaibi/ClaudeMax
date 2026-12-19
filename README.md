@@ -1,51 +1,59 @@
 <div align="center">
 
-<img src=".claude-plugin/icon.png" width="96" alt="ClaudeMax icon">
+<img src=".claude-plugin/icon.png" width="96" alt="أيقونة ClaudeMax">
 
 # ClaudeMax
 
-**The all-in-one skill pack for Claude, by Riyadh AI**
+**حزمة الـ skills الشاملة لـ Claude، من Riyadh AI**
 
 ياهلا والله، معاك رياض الذكي
 
 [![CI](https://github.com/RiyadhAlotaibi/ClaudeMax/actions/workflows/ci.yml/badge.svg)](https://github.com/RiyadhAlotaibi/ClaudeMax/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c8f58a.svg)](LICENSE)
 [![Playbooks](https://img.shields.io/badge/playbooks-841-22c9a0.svg)](library)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-0f1311.svg)](#install)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-0f1311.svg)](#التثبيت)
 
-[Website](https://riyadhalotaibi.github.io/ClaudeMax/) - [Install](#install) - [Skills](#core-skills) - [Library](#the-library) - [Contributing](CONTRIBUTING.md)
+[الموقع](https://riyadhalotaibi.github.io/ClaudeMax/) - [التثبيت](#التثبيت) - [الـ skills](#الـ-skills-الأساسية) - [المكتبة](#المكتبة) - [المساهمة](CONTRIBUTING.md)
 
-<img src="assets/site.jpg" width="900" alt="The ClaudeMax website">
+<img src="assets/site.jpg" width="900" alt="موقع ClaudeMax">
 
 </div>
 
 ---
 
-## What it is
+<div dir="rtl">
 
-ClaudeMax turns Claude Code into a full team: a senior programmer for 116 languages, a luxury web and brand designer, a motion and video maker, a PC care technician, a browser and device operator, a report writer and a GitHub publisher. You install it once and simply say what you want; the `max` router works out the rest, picks the right expert skills and pulls a step-by-step playbook from a library of 841.
+## ما هو ClaudeMax
 
-- **20 core skills** that load only when needed, so Claude stays fast.
-- **841 playbooks** in 20 categories, searchable in English and Arabic.
-- **A complete design system** born from [RiyadhShop](https://github.com/RiyadhAlotaibi/RiyadhShop): 10 themes, gradients, waves and luxury motion.
-- **49 free fonts**, 34 of them Arabic (Ruqaa, Maghribi style, Naskh, Kufi, Nastaliq and more), installable with one command.
-- **Real tools, not just advice**: PowerShell scripts for antivirus, updates and cleanup, a device control script, a report generator, a font installer, a Remotion video starter and a landing page template.
-- **Shared computer support**: one Claude account, a separate folder and rules for each person.
+يحوّل ClaudeMax أداة Claude Code إلى فريق كامل: مبرمج خبير في 116 لغة برمجة، ومصمم مواقع وهويات فاخرة، وصانع موشن وفيديو، وفني عناية بالجهاز، ومشغّل للمتصفح والجهاز، وكاتب تقارير، وناشر على GitHub. تثبّته مرة واحدة، ثم تطلب ما تريد بكلماتك، والـ router المسمى `max` يتولى الباقي: يختار الـ skills المتخصصة المناسبة، ويجلب playbook يشرح العمل خطوة بخطوة من مكتبة تضم 841 playbook.
 
-## Install
+- **نواة من 20 skill** لا تُحمّل إلا عند الحاجة، فيبقى Claude سريعا.
+- **841 playbook** في 20 فئة، والبحث فيها بالعربية والإنجليزية.
+- **نظام تصميم متكامل** وُلد من [RiyadhShop](https://github.com/RiyadhAlotaibi/RiyadhShop): عشرة ثيمات، وتدرجات لونية، وموجات، وحركة فاخرة.
+- **49 خطا مجانيا**، منها 34 خطا عربيا (رقعة، وطابع مغربي، ونسخ، وكوفي، ونستعليق وغيرها)، وكل منها يُثبّت بأمر واحد.
+- **أدوات حقيقية، لا نصائح فقط**: سكربتات PowerShell لمكافحة الفيروسات والتحديثات والتنظيف، وسكربت للتحكم بالجهاز، ومولّد تقارير، ومثبّت خطوط، وقالب جاهز لبدء فيديو بـ Remotion، وقالب landing page.
+- **دعم الجهاز المشترك**: حساب Claude واحد، ومجلد وقواعد مستقلة لكل شخص.
 
-In Claude Code:
+## التثبيت
+
+داخل Claude Code:
+
+</div>
 
 ```
 /plugin marketplace add RiyadhAlotaibi/ClaudeMax
 /plugin install claudemax@riyadh-ai
 ```
 
-Start a new session. ClaudeMax greets you with "ياهلا والله، معاك رياض الذكي", looks at your setup without asking, and asks one question: what should it take care of first. That is the whole setup.
+<div dir="rtl">
 
-**Requirements:** Claude Code, Node.js 18 or newer for the scripts. Windows 10 or 11 for the PC care scripts. Optional: FFmpeg and npm for video, the GitHub CLI for publishing.
+ابدأ جلسة جديدة. سيرحب بك ClaudeMax بعبارة "ياهلا والله، معاك رياض الذكي"، ويفحص إعداداتك دون أن يسألك، ثم يطرح سؤالا واحدا: بماذا يبدأ أولا؟ وهذا كل الإعداد.
 
-## Just ask
+**المتطلبات:** Claude Code، وNode.js 18 أو أحدث لتشغيل السكربتات. وWindows 10 أو 11 لسكربتات العناية بالجهاز. واختياريا: FFmpeg وnpm للفيديو، وGitHub CLI للنشر.
+
+## اطلب ما تريد
+
+</div>
 
 ```text
 سو لي متجر عطور بتصميم ذهبي فاخر وارفعه على GitHub
@@ -55,49 +63,53 @@ Make a 15 second promo video for my brand in story format
 Give me 30 name ideas for a coffee brand in Riyadh
 ```
 
-ClaudeMax decides which skills to use. For "upload it to GitHub" it checks that you are signed in first; if you are not, it asks you to sign in in your browser and waits. It never types a password.
+<div dir="rtl">
 
-## Core skills
+يقرر ClaudeMax بنفسه أي الـ skills يستخدم. وعند طلب مثل "ارفعه على GitHub" يتأكد أولا أنك مسجل الدخول؛ وإن لم تكن كذلك، يطلب منك تسجيل الدخول من متصفحك وينتظرك. ولا يكتب كلمة مرور أبدا.
 
-| Skill | What it does |
+## الـ skills الأساسية
+
+| الـ skill | ماذا تفعل |
 | --- | --- |
-| `max` | The router: reads intent, picks skills and playbooks, ten thinking methods, squad mode, quality bar |
-| `setup` | First run greeting, silent environment check, one question, saves your choices |
-| `profiles` | One computer, several people: a folder, rules and sessions per person |
-| `code` | Understand any codebase fast, build in tight loops, debug, run parallel subagents for big jobs |
-| `languages` | 116 programming languages and 8 spoken languages (Arabic, English, Turkish, Persian, Urdu, French, Spanish, Indonesian) |
-| `ideas` | Twenty or more distinct ideas from structured creative methods, scored, best one developed |
-| `web` | Websites, stores and dashboards in the RiyadhShop style, tested and published |
-| `design-system` | Tokens, 10 themes, gradients, waves, glass, motion helpers, theme switcher |
-| `animation` | Luxury motion: reveals, gold shimmer, scroll scenes, view transitions, 60 fps rules |
-| `video` | Remotion promos in 16:9, 1:1 and 9:16, FFmpeg recipes, captions |
-| `brand` | Identities, SVG logos, palettes, social kits, ads, brand guides |
-| `fonts` | 49 free fonts with CSS output and one-command install on Windows, macOS and Linux |
-| `reports` | Markdown or JSON to a self-contained HTML report and PDF, with Arabic RTL |
-| `pc-care` | Antivirus scan, Windows Update, app updates, storage cleanup, file scanning, health score |
-| `device` | Open apps and URLs, windows, screenshots, clipboard, notifications from one script |
-| `browser` | Drive the browser, test pages, check sign-ins before online work |
-| `github` | Repository, README, license, CI, Pages and topics, verified green |
-| `security` | Defensive hardening: headers, CSP, rate limits, injection and XSS defense, uploads |
-| `edit` | Precise changes to exactly the requested parts of any file type |
-| `library` | Search and open the 841 playbooks |
+| `max` | الـ router: يفهم المطلوب، ويختار الـ skills والـ playbooks، مع عشر طرق للتفكير، ووضع squad، ومعيار للجودة |
+| `setup` | تحية التشغيل الأول، وفحص صامت للبيئة، وسؤال واحد، ثم حفظ اختياراتك |
+| `profiles` | جهاز واحد لعدة أشخاص: مجلد وقواعد وجلسات لكل شخص |
+| `code` | فهم أي codebase بسرعة، والبناء على دورات قصيرة، وتتبع الأخطاء وإصلاحها، وتشغيل subagents بالتوازي في المهام الكبيرة |
+| `languages` | 116 لغة برمجة و8 لغات منطوقة (العربية، والإنجليزية، والتركية، والفارسية، والأردية، والفرنسية، والإسبانية، والإندونيسية) |
+| `ideas` | عشرون فكرة مختلفة أو أكثر بأساليب إبداعية منظمة، مع تقييمها وتطوير أفضلها |
+| `web` | مواقع ومتاجر ولوحات متابعة بأسلوب RiyadhShop، مختبرة ومنشورة |
+| `design-system` | الـ tokens، وعشرة ثيمات، وتدرجات، وموجات، وتأثير الزجاج، وأدوات مساعدة للحركة، ومبدّل للثيمات |
+| `animation` | حركة فاخرة: ظهور تدريجي، ولمعان ذهبي، ومشاهد مع التمرير، وview transitions، وقواعد 60 fps |
+| `video` | إعلانات Remotion بمقاسات 16:9 و1:1 و9:16، ووصفات FFmpeg، ونصوص مصاحبة (captions) |
+| `brand` | هويات، وشعارات SVG، ولوحات ألوان، وحزم للسوشيال ميديا، وإعلانات، وأدلة هوية |
+| `fonts` | 49 خطا مجانيا مع مخرجات CSS، وتثبيت بأمر واحد على Windows وmacOS وLinux |
+| `reports` | من Markdown أو JSON إلى تقرير HTML مستقل وملف PDF، مع دعم العربية من اليمين إلى اليسار |
+| `pc-care` | فحص الفيروسات، وWindows Update، وتحديث التطبيقات، وتنظيف التخزين، وفحص الملفات، ودرجة لصحة الجهاز |
+| `device` | فتح التطبيقات والروابط، والنوافذ، ولقطات الشاشة، والحافظة، والإشعارات، كلها من سكربت واحد |
+| `browser` | قيادة المتصفح، واختبار الصفحات، والتأكد من تسجيل الدخول قبل أي عمل على الإنترنت |
+| `github` | المستودع، وREADME، والترخيص، وCI، وPages، والـ topics، مع التحقق من نجاح كل الفحوص |
+| `security` | تحصين دفاعي: الـ headers، وCSP، وrate limits، والحماية من الحقن وXSS، ورفع الملفات |
+| `edit` | تعديلات دقيقة على الأجزاء المطلوبة فقط، في أي نوع من الملفات |
+| `library` | البحث في الـ 841 playbook وفتحها |
 
-## The library
+## المكتبة
 
-| Category | Playbooks | Category | Playbooks |
+| الفئة | الـ playbooks | الفئة | الـ playbooks |
 | --- | ---: | --- | ---: |
-| Languages | 116 | DevOps | 40 |
-| Security | 60 | Ideas | 40 |
-| Web design | 60 | Video | 40 |
-| AI agents | 50 | Reports | 35 |
-| Backend | 50 | Automation | 30 |
-| Databases | 50 | GitHub | 30 |
-| Animation | 40 | PC care | 30 |
-| Brand design | 40 | Quality | 30 |
-| Typography | 30 | Apps | 25 |
-| Productivity | 20 | E-commerce | 25 |
+| لغات البرمجة | 116 | DevOps | 40 |
+| الأمن | 60 | الأفكار | 40 |
+| تصميم الويب | 60 | الفيديو | 40 |
+| وكلاء الذكاء الاصطناعي | 50 | التقارير | 35 |
+| Backend | 50 | الأتمتة | 30 |
+| قواعد البيانات | 50 | GitHub | 30 |
+| الحركة والأنيميشن | 40 | العناية بالجهاز | 30 |
+| تصميم الهويات | 40 | الجودة | 30 |
+| الخطوط والطباعة | 30 | التطبيقات | 25 |
+| الإنتاجية | 20 | التجارة الإلكترونية | 25 |
 
-Every playbook has the same shape: when to use it, a quick start, the core moves, the pitfalls and a "done when" checklist. Commands that change your system are marked "(ask first)".
+لكل playbook البنية نفسها: متى تستخدمه، وبداية سريعة، والخطوات الأساسية، والأخطاء الشائعة، وقائمة تحقق "done when". والأوامر التي تغيّر شيئا في نظامك تحمل علامة "(ask first)".
+
+</div>
 
 ```bash
 node scripts/library.mjs search "stripe checkout"
@@ -105,49 +117,61 @@ node scripts/library.mjs search "متجر ذهبي"
 node scripts/library.mjs show web-hero
 ```
 
-Browse them all on the [website](https://riyadhalotaibi.github.io/ClaudeMax/#library).
+<div dir="rtl">
 
-## Made with ClaudeMax
+تصفحها كلها على [الموقع](https://riyadhalotaibi.github.io/ClaudeMax/#library).
 
-<div align="center">
-
-<img src="assets/store-template.jpg" width="880" alt="Luxury store landing template in the royal gold theme">
-
-*The landing page template in the royal gold theme, Arabic right to left*
-
-<img src="assets/video.jpg" width="880" alt="Stills from the Remotion promo template">
-
-*The Remotion promo template: wide, feature cards and story format*
-
-<img src="assets/report.jpg" width="560" alt="An Arabic report generated by report.mjs">
-
-*A report from Markdown, gold theme*
+## نماذج من أعمال ClaudeMax
 
 </div>
 
-## Themes and fonts
+<div align="center">
 
-Ten themes, each with its own gradients and waves: `shop` (RiyadhShop ivory and bronze), `night` (Riyadh green on near black), `gold`, `royal-gold`, `rose`, `emerald`, `mint`, `grape`, `soft-dark` and `noir`.
+<img src="assets/store-template.jpg" width="880" alt="قالب صفحة هبوط لمتجر فاخر بالثيم الذهبي الملكي">
+
+*قالب الـ landing page بالثيم الذهبي الملكي، بالعربية ومن اليمين إلى اليسار*
+
+<img src="assets/video.jpg" width="880" alt="لقطات من قالب الإعلان بـ Remotion">
+
+*قالب الإعلان بـ Remotion: المقاس العريض، وبطاقات المزايا، ومقاس الستوري*
+
+<img src="assets/report.jpg" width="560" alt="تقرير عربي أنشأه report.mjs">
+
+*تقرير من Markdown بالثيم الذهبي*
+
+</div>
+
+<div dir="rtl">
+
+## الثيمات والخطوط
+
+عشرة ثيمات، لكل منها تدرجاته وموجاته: `shop` (العاجي والبرونزي من RiyadhShop)، و`night` (أخضر الرياض على خلفية شبه سوداء)، و`gold`، و`royal-gold`، و`rose`، و`emerald`، و`mint`، و`grape`، و`soft-dark`، و`noir`.
+
+</div>
 
 ```bash
 node skills/fonts/scripts/fonts.mjs css riyadhshop     # web CSS for a preset
 node skills/fonts/scripts/fonts.mjs install luxury-ar  # install for your user
 ```
 
-## PC care, safely
+<div dir="rtl">
 
-| Script | Reads | Changes only with |
+## العناية بالجهاز بأمان
+
+| السكربت | ماذا يقرأ | لا يغيّر شيئا إلا مع |
 | --- | --- | --- |
-| `pc-health.ps1` | Disks, memory, antivirus, firewall, updates, startup, score | nothing |
-| `av-scan.ps1` | Defender status and history | `-Scan Quick, Full or Custom` |
-| `win-update.ps1` | Pending Windows updates | `-Install` |
-| `app-update.ps1` | Apps with updates (winget) | `-Id` or `-All` |
-| `storage-clean.ps1` | Reclaimable space by category | `-Apply -Targets ...` |
-| `scan-files.ps1` | Hash, signature, Defender, VirusTotal lookup | `-Upload` |
+| `pc-health.ps1` | الأقراص، والذاكرة، ومكافحة الفيروسات، والجدار الناري، والتحديثات، وبرامج بدء التشغيل، ودرجة صحة الجهاز | لا شيء |
+| `av-scan.ps1` | حالة Defender وسجله | <span dir="ltr">`-Scan Quick, Full or Custom`</span> |
+| `win-update.ps1` | تحديثات Windows المعلقة | <span dir="ltr">`-Install`</span> |
+| `app-update.ps1` | التطبيقات التي لها تحديثات (winget) | <span dir="ltr">`-Id`</span> أو <span dir="ltr">`-All`</span> |
+| `storage-clean.ps1` | المساحة الممكن استعادتها حسب الفئة | <span dir="ltr">`-Apply -Targets ...`</span> |
+| `scan-files.ps1` | الـ hash، والتوقيع، وDefender، والبحث في VirusTotal | <span dir="ltr">`-Upload`</span> |
 
-Claude shows you the findings first and asks before it applies anything.
+يعرض عليك Claude النتائج أولا، ويستأذنك قبل أن يطبّق أي شيء.
 
-## Shared computer
+## الجهاز المشترك
+
+</div>
 
 ```bash
 node skills/profiles/scripts/profiles.mjs add "Riyadh"
@@ -155,9 +179,13 @@ node skills/profiles/scripts/profiles.mjs add "Tamim"
 node skills/profiles/scripts/profiles.mjs apply
 ```
 
-Each person gets a folder and Claude gets rules in a marked block of `~/.claude/CLAUDE.md`: ask who is speaking when it matters, work only in that person's folder, name sessions after their owner.
+<div dir="rtl">
 
-## Project structure
+يحصل كل شخص على مجلد خاص به، ويحصل Claude على قواعد في قسم مميّز داخل <span dir="ltr">`~/.claude/CLAUDE.md`</span>: أن يسأل من المتحدث متى كان ذلك مهما، وأن يعمل في مجلد ذلك الشخص فقط، وأن يسمي الجلسات باسم صاحبها.
+
+## هيكل المشروع
+
+</div>
 
 ```text
 .claude-plugin/   plugin.json, marketplace.json, icon
@@ -168,24 +196,28 @@ scripts/          library search, validator, site builder
 site/             the GitHub Pages website
 ```
 
-## Honest limits
+<div dir="rtl">
 
-- ClaudeMax is a set of skills, scripts and playbooks for Claude. It makes Claude faster and more consistent; it is still Claude.
-- Squad mode plans for many parallel workers, but your Claude host decides how many run at the same time.
-- Claude's own font and Arial are commercial and are not included. Free look-alikes are, and they are labeled as such. Alkalami is Maghribi in spirit, not a strict Maghribi script.
-- The PC care scripts target Windows. On macOS and Linux the skills use native commands with the same safety rules.
-- Tools change quickly. Playbooks name the versions they target; contributions keep them fresh.
+## حدود بصراحة
 
-## Contributing
+- يتكون ClaudeMax من skills وسكربتات وplaybooks لـ Claude. يجعل Claude أسرع وأكثر اتساقا، لكنه يبقى Claude في النهاية.
+- يخطط وضع squad لعدد كبير من العاملين بالتوازي، لكن المنصة التي تشغّل عليها Claude هي التي تحدد كم منهم يعمل في الوقت نفسه.
+- الخط الخاص بـ Claude وخط Arial تجاريان، لذلك ليسا ضمن الحزمة. البدائل المجانية المشابهة موجودة، ومكتوب عليها أنها بدائل. وخط Alkalami مستوحى من الخط المغربي، وليس خطا مغربيا صارما.
+- سكربتات العناية بالجهاز مخصصة لـ Windows. أما على macOS وLinux فتستخدم الـ skills أوامر النظام نفسه بقواعد الأمان نفسها.
+- الأدوات تتغير بسرعة. كل playbook يذكر الإصدارات التي يستهدفها، والمساهمات تبقيها محدّثة.
 
-New playbooks are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), add your file, run `node scripts/library.mjs build` and `node scripts/validate.mjs`, and open a pull request.
+## المساهمة
 
-## Security
+نرحب بأي playbook جديد. اقرأ [CONTRIBUTING.md](CONTRIBUTING.md)، وأضف ملفك، وشغّل `node scripts/library.mjs build` و`node scripts/validate.mjs`، ثم افتح pull request.
 
-See [SECURITY.md](SECURITY.md) for the safety rules and how to report a vulnerability.
+## الأمان
 
-## License and credits
+اطلع على [SECURITY.md](SECURITY.md) لمعرفة قواعد الأمان وطريقة الإبلاغ عن ثغرة.
 
-[MIT](LICENSE). Copyright (c) 2026 [Riyadh Alotaibi](https://github.com/RiyadhAlotaibi), IT Expert, Brand and Ad Designer, Web and Software Developer.
+## الترخيص والشكر
 
-Fonts are from Google Fonts under the SIL Open Font License or Apache 2.0. Video rendering uses [Remotion](https://www.remotion.dev), which has its own license terms for companies.
+الترخيص [MIT](LICENSE). Copyright (c) 2026 [Riyadh Alotaibi](https://github.com/RiyadhAlotaibi)، خبير تقنية معلومات، ومصمم هويات تجارية وإعلانات، ومطوّر مواقع وبرمجيات.
+
+الخطوط من Google Fonts بترخيص SIL Open Font License أو Apache 2.0. ويعتمد إخراج الفيديو على [Remotion](https://www.remotion.dev)، وله شروط ترخيص خاصة بالشركات.
+
+</div>
