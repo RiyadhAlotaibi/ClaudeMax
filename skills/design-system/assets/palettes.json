@@ -1,0 +1,13 @@
+{
+  "_note": "ClaudeMax palettes by Riyadh Alotaibi. Each has base colors, an accent gradient and three wave colors.",
+  "shop":       { "name": "RiyadhShop",  "mode": "light", "bg": "#ffffff", "surface": "#f7f7f5", "ink": "#141414", "accent": "#a47e4f", "accent2": "#c9a77c", "gradient": ["#8c6a40", "#a47e4f", "#d6b88f"], "waves": ["#efe4d4", "#f7f1e8", "#e6d5bd"] },
+  "night":      { "name": "Riyadh Night", "mode": "dark",  "bg": "#0f1311", "surface": "#151b18", "ink": "#eef5ea", "accent": "#c8f58a", "accent2": "#22c9a0", "gradient": ["#c8f58a", "#22c9a0"], "waves": ["#1e4030", "#22c9a0", "#c8f58a"] },
+  "gold":       { "name": "Gold",        "mode": "light", "bg": "#fffdf7", "surface": "#fbf5e6", "ink": "#1e1a12", "accent": "#c9a227", "accent2": "#e8cf7a", "gradient": ["#a67c1a", "#d4af37", "#f6e27a", "#d4af37", "#a67c1a"], "waves": ["#f3dc8f", "#fbefc6", "#d4af37"] },
+  "royal-gold": { "name": "Royal Gold",  "mode": "dark",  "bg": "#0c0a07", "surface": "#15110b", "ink": "#f6ecd2", "accent": "#d4af37", "accent2": "#f2d27a", "gradient": ["#8a6a1c", "#d4af37", "#fff1b8", "#d4af37", "#8a6a1c"], "waves": ["#3a2c10", "#d4af37", "#f2d27a"] },
+  "rose":       { "name": "Rose",        "mode": "light", "bg": "#fffafb", "surface": "#fdf0f3", "ink": "#2a1418", "accent": "#d6587a", "accent2": "#f2a7bb", "gradient": ["#b83c60", "#e86f92", "#f7b9ca"], "waves": ["#f9cfdb", "#fde6ec", "#e86f92"] },
+  "emerald":    { "name": "Emerald",     "mode": "light", "bg": "#f8fcfa", "surface": "#ecf7f2", "ink": "#0b2219", "accent": "#0f7a55", "accent2": "#34c48b", "gradient": ["#064e3b", "#0f7a55", "#34c48b"], "waves": ["#bfe8d4", "#e2f5ec", "#34c48b"] },
+  "mint":       { "name": "Mint",        "mode": "light", "bg": "#fbfffd", "surface": "#effbf6", "ink": "#10241c", "accent": "#2bb38a", "accent2": "#98e9c9", "gradient": ["#1a9a74", "#3fd0a1", "#b4f2d9"], "waves": ["#c6f2df", "#e9fcf4", "#3fd0a1"] },
+  "grape":      { "name": "Dark Grape",  "mode": "dark",  "bg": "#140a14", "surface": "#1d0f1d", "ink": "#f6e9f4", "accent": "#b04ca0", "accent2": "#e59ad6", "gradient": ["#5e1a52", "#b04ca0", "#e59ad6"], "waves": ["#4a1840", "#b04ca0", "#e59ad6"] },
+  "soft-dark":  { "name": "Soft Dark",   "mode": "dark",  "bg": "#1e2126", "surface": "#262a30", "ink": "#eef0f3", "accent": "#9cc8ff", "accent2": "#c8f58a", "gradient": ["#9cc8ff", "#c8f58a"], "waves": ["#2f343b", "#3d4450", "#9cc8ff"] },
+  "noir":       { "name": "Noir",        "mode": "dark",  "bg": "#050505", "surface": "#0e0e0e", "ink": "#f5f5f4", "accent": "#f5f5f4", "accent2": "#a47e4f", "gradient": ["#ffffff", "#a8a8a3"], "waves": ["#151515", "#262626", "#a47e4f"] }
+}

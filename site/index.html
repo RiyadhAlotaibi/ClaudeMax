@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<!--
+  ClaudeMax - the all-in-one skill pack for Claude, by Riyadh Alotaibi
+  Copyright (c) 2026 Riyadh Alotaibi (https://github.com/RiyadhAlotaibi)
+  Licensed under the MIT License. See LICENSE in the project root.
+-->
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaudeMax by Riyadh AI - the all-in-one skill pack for Claude</title>
+<meta name="description" content="20 core skills and 840+ playbooks for Claude Code: coding in 100+ languages, luxury web design, video, brand, fonts, PC care, browser and device control, reports and GitHub publishing. By Riyadh Alotaibi.">
+<meta property="og:title" content="ClaudeMax by Riyadh AI">
+<meta property="og:description" content="One install. A whole team inside Claude.">
+<meta property="og:image" content="https://riyadhalotaibi.github.io/ClaudeMax/assets/og.png">
+<meta name="theme-color" content="#0f1311">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1311'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%23c8f58a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Alkalami&family=Reem+Kufi:wght@600&family=Lalezar&family=El+Messiri:wght@600&family=Noto+Nastaliq+Urdu:wght@600&family=Space+Grotesk:wght@500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/claudemax.css">
+<style>
+  body { margin: 0; }
+  .nav { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: color-mix(in srgb, var(--cm-bg) 74%, transparent); border-bottom: 1px solid var(--cm-line); }
+  .nav .cm-container { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+  .brand svg { width: 34px; height: 34px; }
+  .brand small { display: block; font-weight: 500; font-size: 12px; color: var(--cm-muted); letter-spacing: .02em; }
+  .nav-links { display: flex; gap: 26px; font-size: 14.5px; color: var(--cm-ink-2); }
+  .nav-links a:hover { color: var(--cm-accent); }
+  @media (max-width: 980px) { .nav-links { display: none; } }
+
+  .hero { padding-block: clamp(70px, 10vw, 140px) clamp(60px, 8vw, 110px); background: var(--cm-grad); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+  @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero .cm-display { margin: 20px 0 24px; }
+  .greet { font-family: 'Aref Ruqaa', serif; font-size: clamp(26px, 3vw, 34px); color: var(--cm-accent); margin: 0 0 6px; }
+
+  .install { margin-top: 34px; display: grid; gap: 10px; max-width: 560px; }
+  .cmd { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 14px;
+    background: color-mix(in srgb, var(--cm-surface) 85%, transparent); border: 1px solid var(--cm-line); font: 14px/1.4 var(--cm-mono); }
+  .cmd code { overflow-x: auto; white-space: nowrap; }
+  .cmd code b { color: var(--cm-accent); font-weight: 600; }
+  .copy { flex: none; height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--cm-line); background: transparent; color: var(--cm-ink-2); font: 500 12.5px var(--cm-font); cursor: pointer; }
+  .copy:hover { border-color: var(--cm-accent); color: var(--cm-accent); }
+
+  .term { padding: 0; overflow: hidden; box-shadow: var(--cm-shadow-lg); }
+  .term-bar { display: flex; gap: 7px; padding: 14px 18px; border-bottom: 1px solid var(--cm-line); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--cm-line); }
+  .term-body { padding: 22px 24px 26px; font: 14px/1.75 var(--cm-mono); color: var(--cm-ink-2); min-height: 340px; }
+  .term-body .me { color: var(--cm-muted); }
+  .term-body .ai { color: var(--cm-ink); }
+  .term-body .ar { font-family: var(--cm-font-ar); direction: rtl; display: block; text-align: right; font-size: 16px; }
+  .term-body .ok { color: var(--cm-accent); }
+  .caret { display: inline-block; width: 8px; height: 17px; background: var(--cm-accent); vertical-align: -3px; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .stats .cm-kpi { text-align: center; }
+  @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .head .cm-h1 { margin: 12px 0 0; }
+  .head .cm-lead { margin: 0; }
+
+  .skill { display: flex; flex-direction: column; gap: 10px; }
+  .skill .tag { font: 600 12.5px var(--cm-mono); color: var(--cm-accent); }
+  .skill h3 { margin: 0; font-size: 18px; }
+  .skill p { margin: 0; color: var(--cm-muted); font-size: 14.5px; }
+
+  .search { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .search input { flex: 1 1 320px; height: 54px; padding: 0 20px; border-radius: 16px; border: 1px solid var(--cm-line); background: var(--cm-bg); color: var(--cm-ink); font: 16px var(--cm-font); }
+  .search input:focus { outline: 2px solid var(--cm-accent); outline-offset: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .chip { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--cm-line); background: transparent; color: var(--cm-ink-2); font: 500 13px var(--cm-font); cursor: pointer; }
+  .chip[aria-pressed='true'] { background: var(--cm-accent); border-color: var(--cm-accent); color: var(--cm-on-accent); }
+  .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+  .result { display: block; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--cm-line); background: var(--cm-bg); transition: border-color .25s, transform .25s var(--cm-ease); }
+  .result:hover { border-color: var(--cm-accent); transform: translateY(-2px); }
+  .result b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+  .result span { color: var(--cm-muted); font-size: 13.5px; }
+  .result small { display: block; margin-top: 8px; font: 12px var(--cm-mono); color: var(--cm-accent); }
+  .count { color: var(--cm-muted); font-size: 14px; margin-top: 16px; }
+
+  .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .swatch { height: 150px; border-radius: 22px; border: 1px solid var(--cm-line); cursor: pointer; padding: 16px; display: flex; flex-direction: column; justify-content: end;
+    text-align: start; font: 600 14px var(--cm-font); color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.35); background-size: 200% 200%; transition: transform .35s var(--cm-ease), box-shadow .35s; }
+  .swatch:hover { transform: translateY(-4px); box-shadow: var(--cm-shadow-lg); animation: cm-flow 4s var(--cm-ease) infinite alternate; }
+  .swatch small { font-weight: 500; opacity: .85; }
+
+  .fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .font { padding: 22px; border-radius: 20px; background: var(--cm-surface); min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .font .sample { font-size: 38px; line-height: 1.5; direction: rtl; text-align: right; color: var(--cm-ink); }
+  .font .sample.lat { direction: ltr; text-align: left; }
+  .font span { color: var(--cm-muted); font-size: 13px; }
+
+  .care { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 900px) { .care { grid-template-columns: 1fr; } }
+  .care ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .care li { display: flex; gap: 14px; align-items: baseline; padding: 16px 18px; border-radius: 14px; background: var(--cm-surface); }
+  .care li b { min-width: 140px; color: var(--cm-accent); font: 600 13.5px var(--cm-mono); }
+
+  .limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .limits .cm-card p { margin: 6px 0 0; color: var(--cm-muted); font-size: 14.5px; }
+
+  .closing { text-align: center; padding-top: 30px; }
+  .closing .cm-display { margin: 14px auto 30px; max-width: 16ch; }
+  footer { padding-block: 36px; border-top: 1px solid var(--cm-line); color: var(--cm-muted); font-size: 14px; }
+  footer .cm-container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a:hover { color: var(--cm-accent); }
+</style>
+</head>
+<body class="cm">
+
+<header class="nav">
+  <div class="cm-container">
+    <a class="brand" href="#top" aria-label="ClaudeMax home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--cm-surface-2)"/><path d="M16 44V20l16 14 16-14v24" fill="none" stroke="var(--cm-accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ClaudeMax<small>by Riyadh AI</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#skills">Skills</a><a href="#library">Library</a><a href="#themes">Themes</a><a href="#fonts">Fonts</a><a href="#care">PC care</a><a href="#limits">Limits</a>
+    </nav>
+    <div class="cm-row">
+      <button class="cm-btn cm-btn-ghost cm-btn-sm" data-theme-switch>Theme</button>
+      <a class="cm-btn cm-btn-accent cm-btn-sm" href="https://github.com/RiyadhAlotaibi/ClaudeMax">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero cm-mesh">
+    <div class="cm-container hero-grid">
+      <div class="cm-stagger">
+        <p class="greet cm-reveal" lang="ar" dir="rtl" style="text-align:left">ياهلا والله، معاك رياض الذكي</p>
+        <span class="cm-eyebrow cm-reveal">The all-in-one skill pack for Claude</span>
+        <h1 class="cm-display cm-reveal">One install. A whole <em>team</em> inside Claude.</h1>
+        <p class="cm-lead cm-reveal">Coding in 100+ languages, luxury websites, video, brand, 49 fonts, 10 themes, PC care, browser and device control, clean reports and GitHub publishing. Claude reads what you want and gets it done.</p>
+        <div class="install cm-reveal">
+          <div class="cmd"><code><b>/plugin</b> marketplace add RiyadhAlotaibi/ClaudeMax</code><button class="copy" data-copy="/plugin marketplace add RiyadhAlotaibi/ClaudeMax">Copy</button></div>
+          <div class="cmd"><code><b>/plugin</b> install claudemax@riyadh-ai</code><button class="copy" data-copy="/plugin install claudemax@riyadh-ai">Copy</button></div>
+        </div>
+      </div>
+      <div class="cm-card cm-glass term cm-reveal" aria-label="Example session">
+        <div class="term-bar"><i></i><i></i><i></i></div>
+        <div class="term-body" id="term"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cm-section" style="padding-block: 56px">
+    <div class="cm-container stats cm-stagger">
+      <div class="cm-kpi cm-reveal"><b data-count="20">20</b><span>core skills</span></div>
+      <div class="cm-kpi cm-reveal"><b id="pb-count" data-count="841">841</b><span>playbooks</span></div>
+      <div class="cm-kpi cm-reveal"><b id="lang-count" data-count="116">116</b><span>programming languages</span></div>
+      <div class="cm-kpi cm-reveal"><b data-count="49">49</b><span>free fonts</span></div>
+      <div class="cm-kpi cm-reveal"><b data-count="10">10</b><span>color themes</span></div>
+    </div>
+  </section>
+
+  <section class="cm-section" id="skills" style="padding-top: 40px">
+    <div class="cm-container">
+      <div class="head">
+        <div><span class="cm-eyebrow">Core skills</span><h2 class="cm-h1">Twenty experts, <em>one</em> router</h2></div>
+        <p class="cm-lead cm-muted">The <code>max</code> skill reads your request, picks the right experts and pulls the right playbook. You just say what you want.</p>
+      </div>
+      <div class="cm-grid cm-stagger" id="skill-grid" style="--cm-min: 250px"></div>
+    </div>
+  </section>
+
+  <section class="cm-section cm-surface" id="library" style="border-radius: 0">
+    <div class="cm-container">
+      <div class="head">
+        <div><span class="cm-eyebrow">The library</span><h2 class="cm-h1">Search every <em>playbook</em></h2></div>
+        <p class="cm-lead cm-muted">Step by step recipes with commands, pitfalls and a done checklist. Claude searches them for you; you can browse them here.</p>
+      </div>
+      <div class="search"><input id="q" type="search" placeholder="Try: rust cli, stripe checkout, arabic landing, ransomware, reels..." aria-label="Search playbooks" autocomplete="off"></div>
+      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+      <div class="results" id="results" aria-live="polite"></div>
+      <p class="count" id="count"></p>
+    </div>
+  </section>
+
+  <section class="cm-section" id="themes">
+    <div class="cm-container">
+      <div class="head">
+        <div><span class="cm-eyebrow">Design system</span><h2 class="cm-h1">Ten themes, <em>waves</em> included</h2></div>
+        <p class="cm-lead cm-muted">Click one. This page switches live, the same way your sites will.</p>
+      </div>
+      <div class="themes" id="theme-grid"></div>
+    </div>
+  </section>
+
+  <section class="cm-section" id="fonts" style="padding-top: 0">
+    <div class="cm-container">
+      <div class="head">
+        <div><span class="cm-eyebrow">Font pack</span><h2 class="cm-h1">Ruqaa to <em>Grotesk</em></h2></div>
+        <p class="cm-lead cm-muted">34 Arabic and 15 Latin fonts, all free to use. One command installs them on Windows, macOS or Linux.</p>
+      </div>
+      <div class="fonts">
+        <div class="font"><div class="sample" style="font-family:'Aref Ruqaa'">رياض الذكي</div><span>Aref Ruqaa, Ruqaa</span></div>
+        <div class="font"><div class="sample" style="font-family:'Alkalami'; font-size: 30px; line-height: 2.1">رياض الذكي</div><span>Alkalami, Maghribi style</span></div>
+        <div class="font"><div class="sample" style="font-family:'Amiri'">رياض الذكي</div><span>Amiri, Naskh</span></div>
+        <div class="font"><div class="sample" style="font-family:'Reem Kufi'">رياض الذكي</div><span>Reem Kufi, Kufi</span></div>
+        <div class="font"><div class="sample" style="font-family:'Noto Nastaliq Urdu'; font-size: 30px">رياض الذكي</div><span>Noto Nastaliq, Persian and Urdu</span></div>
+        <div class="font"><div class="sample" style="font-family:'El Messiri'">رياض الذكي</div><span>El Messiri, display</span></div>
+        <div class="font"><div class="sample" style="font-family:'Lalezar'">رياض الذكي</div><span>Lalezar, bold display</span></div>
+        <div class="font"><div class="sample" style="font-family:'IBM Plex Sans Arabic'; font-weight:600">رياض الذكي</div><span>IBM Plex Sans Arabic, everyday</span></div>
+        <div class="font"><div class="sample lat" style="font-family:'Instrument Serif'"><i>ClaudeMax</i></div><span>Instrument Serif, the RiyadhShop display</span></div>
+        <div class="font"><div class="sample lat" style="font-family:'Space Grotesk'">ClaudeMax</div><span>Space Grotesk, tech</span></div>
+        <div class="font"><div class="sample lat" style="font-family:'JetBrains Mono'; font-size: 30px">ClaudeMax()</div><span>JetBrains Mono, code</span></div>
+        <div class="font"><div class="sample lat" style="font-family:'Inter'; font-weight: 700">ClaudeMax</div><span>Inter, interfaces</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cm-section cm-surface" id="care" style="border-radius: 0">
+    <div class="cm-container care">
+      <div>
+        <span class="cm-eyebrow">PC care</span>
+        <h2 class="cm-h1">It checks first. It <em>asks</em> before it touches.</h2>
+        <p class="cm-lead cm-muted">Antivirus scans, Windows Update, app updates, storage cleanup and file scanning, as fast PowerShell scripts. Every script reports by default and changes nothing until you say yes.</p>
+      </div>
+      <ul class="cm-stagger">
+        <li class="cm-reveal"><b>pc-health</b><span>Disks, memory, antivirus, firewall, updates, startup, a score out of 100</span></li>
+        <li class="cm-reveal"><b>av-scan</b><span>Defender status, signature update, quick, full or folder scan</span></li>
+        <li class="cm-reveal"><b>win-update</b><span>List and install Windows updates</span></li>
+        <li class="cm-reveal"><b>app-update</b><span>Every app with an update, through winget</span></li>
+        <li class="cm-reveal"><b>storage-clean</b><span>Temp, caches, recycle bin, dumps, dev caches, measured first</span></li>
+        <li class="cm-reveal"><b>scan-files</b><span>Hash, signature, Defender and VirusTotal, uploads only with consent</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cm-section" id="limits">
+    <div class="cm-container">
+      <div class="head">
+        <div><span class="cm-eyebrow">Honest limits</span><h2 class="cm-h1">What it will <em>not</em> pretend</h2></div>
+      </div>
+      <div class="limits cm-stagger">
+        <div class="cm-card cm-reveal"><b>It is still Claude</b><p>ClaudeMax gives Claude methods, recipes and tools. It makes Claude faster and more consistent, not a different mind.</p></div>
+        <div class="cm-card cm-reveal"><b>Parallel work has a ceiling</b><p>Squad mode splits big jobs across many subagents, but the host decides how many run at once.</p></div>
+        <div class="cm-card cm-reveal"><b>Your sign-ins stay yours</b><p>It never types passwords or codes. When a site needs you, it asks you to sign in and waits.</p></div>
+        <div class="cm-card cm-reveal"><b>Licensed fonts are not bundled</b><p>Claude's own font and Arial are commercial. Free look-alikes are included and labeled as such.</p></div>
+        <div class="cm-card cm-reveal"><b>Playbooks age</b><p>Tools change. Each playbook flags version risks, and contributions keep them fresh.</p></div>
+        <div class="cm-card cm-reveal"><b>PC tools are Windows first</b><p>The PowerShell scripts target Windows 10 and 11. macOS and Linux get the same rules with native commands.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cm-wave is-moving" aria-hidden="true"></div>
+  <section class="cm-section cm-flow closing">
+    <div class="cm-container">
+      <span class="cm-eyebrow" style="color: var(--cm-on-accent)">Free and open source</span>
+      <h2 class="cm-display" style="color: var(--cm-on-accent)">Install it. Then just <em style="color: inherit">ask</em>.</h2>
+      <div class="cm-row" style="justify-content:center">
+        <a class="cm-btn cm-magnetic" href="https://github.com/RiyadhAlotaibi/ClaudeMax">Get ClaudeMax on GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cm-container">
+    <span>Copyright 2026 <a href="https://github.com/RiyadhAlotaibi">Riyadh Alotaibi</a>. MIT License.</span>
+    <span><a href="https://github.com/RiyadhAlotaibi/ClaudeMax">Source</a> - <a href="https://github.com/RiyadhAlotaibi/ClaudeMax/blob/main/CONTRIBUTING.md">Contribute a playbook</a></span>
+  </div>
+</footer>
+
+<script src="assets/claudemax.js" defer></script>
+<script>
+  const SKILLS = [
+    ['max', 'The router', 'Reads intent, picks the experts and playbooks, keeps the quality bar.'],
+    ['setup', 'First run', 'Greets you, looks around, asks one question, sets everything up.'],
+    ['profiles', 'Shared computer', 'A folder and rules per person on one Claude account.'],
+    ['code', 'Code mastery', 'Understand fast, build in tight loops, squad mode for big jobs.'],
+    ['languages', '116 languages', 'Assembly to TypeScript, plus 8 spoken languages.'],
+    ['ideas', 'Idea engine', 'Twenty distinct ideas, scored, with the winner developed.'],
+    ['web', 'Websites', 'RiyadhShop-grade pages, stores and dashboards.'],
+    ['design-system', 'House style', 'Tokens, 10 themes, waves, glass, motion helpers.'],
+    ['animation', 'Luxury motion', 'Reveals, shimmer, scroll scenes, view transitions.'],
+    ['video', 'Video', 'Remotion promos in 3 formats, FFmpeg recipes, captions.'],
+    ['brand', 'Brand and ads', 'Logos in SVG, palettes, social kits, brand guides.'],
+    ['fonts', 'Font pack', '49 free fonts with CSS and one-command install.'],
+    ['reports', 'Reports', 'Markdown or JSON to a beautiful HTML page and PDF.'],
+    ['pc-care', 'PC care', 'Antivirus, updates, cleanup, file scans, health score.'],
+    ['device', 'Device control', 'Apps, windows, screenshots, clipboard, in one script.'],
+    ['browser', 'Browser control', 'Drive the browser and check sign-ins before work.'],
+    ['github', 'GitHub publishing', 'Repo, README, CI, Pages, topics, verified green.'],
+    ['security', 'Security', 'Headers, CSP, rate limits, injection and XSS defense.'],
+    ['edit', 'Precise edits', 'Change exactly what you asked, in any file type.'],
+    ['library', 'The library', '840+ playbooks, searchable in English and Arabic.'],
+  ];
+  document.getElementById('skill-grid').innerHTML = SKILLS.map(([id, t, d]) =>
+    `<article class="cm-card skill cm-reveal"><span class="tag">claudemax:${id}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+  const THEMES = [
+    ['shop', 'Shop', 'RiyadhShop ivory', 'linear-gradient(135deg,#f3ece2,#a47e4f)'],
+    ['night', 'Night', 'Riyadh green', 'linear-gradient(135deg,#0f1311,#22c9a0,#c8f58a)'],
+    ['gold', 'Gold', 'Champagne', 'linear-gradient(135deg,#a67c1a,#d4af37,#f6e27a)'],
+    ['royal-gold', 'Royal gold', 'Gold on velvet', 'linear-gradient(135deg,#0c0a07,#3a2c10,#d4af37)'],
+    ['rose', 'Rose', 'Soft pink', 'linear-gradient(135deg,#b83c60,#e86f92,#f7b9ca)'],
+    ['emerald', 'Emerald', 'Jewel green', 'linear-gradient(135deg,#064e3b,#0f7a55,#34c48b)'],
+    ['mint', 'Mint', 'Fresh', 'linear-gradient(135deg,#1a9a74,#3fd0a1,#b4f2d9)'],
+    ['grape', 'Grape', 'Dark grape', 'linear-gradient(135deg,#140a14,#5e1a52,#b04ca0)'],
+    ['soft-dark', 'Soft dark', 'Calm night', 'linear-gradient(135deg,#1e2126,#3d4450,#9cc8ff)'],
+    ['noir', 'Noir', 'Pure black', 'linear-gradient(135deg,#050505,#262626,#a47e4f)'],
+  ];
+  const tg = document.getElementById('theme-grid');
+  tg.innerHTML = THEMES.map(([id, n, d, g]) => `<button class="swatch" data-theme-switch="${id}" style="background-image:${g}">${n}<small>${d}</small></button>`).join('');
+  tg.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-theme-switch]'); if (!b) return;
+    const apply = () => { document.documentElement.dataset.theme = b.dataset.themeSwitch; localStorage.setItem('cm-theme', b.dataset.themeSwitch); };
+    document.startViewTransition ? document.startViewTransition(apply) : apply();
+  });
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.copy'); if (!b) return;
+    navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); });
+  });
+
+  // Typed example session
+  const lines = [
+    ['me', '> /plugin install claudemax@riyadh-ai'],
+    ['ok', 'Installed claudemax 1.0.0'],
+    ['ar ai', 'ياهلا والله، معاك رياض الذكي'],
+    ['ai', 'What should I take care of first?'],
+    ['me', '> build a perfume store in royal gold and put it on GitHub'],
+    ['ai', 'Building with claudemax:web, theme royal-gold, fonts luxury-ar.'],
+    ['ai', 'GitHub: signed in as you. Publishing after the tests pass.'],
+  ];
+  const term = document.getElementById('term');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (async () => {
+    for (const [cls, text] of lines) {
+      const el = document.createElement('span'); el.className = cls; el.style.display = 'block'; term.append(el);
+      if (reduce) { el.textContent = text; continue; }
+      for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await new Promise((r) => setTimeout(r, cls.includes('me') ? 28 : 14)); }
+      await new Promise((r) => setTimeout(r, 380));
+    }
+    const c = document.createElement('span'); c.className = 'caret'; term.append(c);
+  })();
+
+  // Library search over library.json (built from library/index.json)
+  const LABELS = { languages: 'Languages', databases: 'Databases', 'web-design': 'Web design', animation: 'Animation', video: 'Video', 'brand-design': 'Brand', typography: 'Typography', backend: 'Backend', apps: 'Apps', security: 'Security', quality: 'Quality', 'ai-agents': 'AI agents', ideas: 'Ideas', devops: 'DevOps', github: 'GitHub', 'pc-care': 'PC care', automation: 'Automation', productivity: 'Productivity', reports: 'Reports', ecommerce: 'E-commerce' };
+  let items = [], cat = 'all';
+  const q = document.getElementById('q'), res = document.getElementById('results'), count = document.getElementById('count'), chips = document.getElementById('chips');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function render() {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let list = items.filter((it) => cat === 'all' || it.category === cat);
+    if (!words.length && cat === 'all') {
+      // A varied first view: one playbook from each category in turn
+      const by = {}; for (const it of list) (by[it.category] ||= []).push(it);
+      const groups = Object.values(by); list = [];
+      for (let i = 0; list.length < items.length; i++) { let added = false; for (const g of groups) if (g[i]) { list.push(g[i]); added = true; } if (!added) break; }
+    }
+    if (words.length) {
+      list = list.map((it) => {
+        const hay = `${it.id} ${it.title} ${it.tags.join(' ')} ${it.summary}`.toLowerCase();
+        const title = it.title.toLowerCase();
+        let score = 0, hits = 0;
+        for (const w of words) {
+          const stem = w.length > 4 ? w.replace(/(ing|es|s)$/, '') : w;
+          if (hay.includes(stem)) { hits++; score += title.includes(stem) ? 3 : 1; if (it.tags.includes(w)) score += 2; }
+        }
+        return hits ? [hits * 10 + score, it] : null;
+      }).filter(Boolean).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+    }
+    res.innerHTML = list.slice(0, 30).map((it) => `<a class="result" href="https://github.com/RiyadhAlotaibi/ClaudeMax/blob/main/${esc(it.path)}"><b>${esc(it.title)}</b><span>${esc(it.summary)}</span><small>${esc(it.id)}</small></a>`).join('');
+    count.textContent = `${list.length} of ${items.length} playbooks${list.length > 30 ? ', showing the first 30' : ''}`;
+  }
+  fetch('library.json').then((r) => r.json()).then((data) => {
+    items = data.items;
+    const pb = document.getElementById('pb-count'); pb.dataset.count = data.count; pb.textContent = data.count;
+    const lc = items.filter((i) => i.category === 'languages').length;
+    if (lc) { const l = document.getElementById('lang-count'); l.dataset.count = lc; l.textContent = lc; }
+    const cats = ['all', ...Object.keys(data.categories)];
+    chips.innerHTML = cats.map((c) => `<button class="chip" data-cat="${c}" aria-pressed="${c === 'all'}">${c === 'all' ? 'All' : (LABELS[c] || c)} <span class="cm-muted">${c === 'all' ? data.count : data.categories[c]}</span></button>`).join('');
+    render();
+  }).catch(() => { count.textContent = 'The library index could not be loaded.'; });
+  chips.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    cat = b.dataset.cat; chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b)); render();
+  });
+  q.addEventListener('input', render);
+</script>
+</body>
+</html>

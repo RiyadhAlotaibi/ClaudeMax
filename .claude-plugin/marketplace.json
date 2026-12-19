@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "riyadh-ai",
+  "owner": {
+    "name": "Riyadh Alotaibi",
+    "url": "https://github.com/RiyadhAlotaibi"
+  },
+  "metadata": {
+    "description": "Riyadh AI - ClaudeMax and future skill packs by Riyadh Alotaibi."
+  },
+  "plugins": [
+    {
+      "name": "claudemax",
+      "source": "./",
+      "description": "The all-in-one skill pack: 20 core skills and 840+ playbooks for code, design, animation, video, fonts, reports, PC care and automation.",
+      "version": "1.0.0",
+      "author": { "name": "Riyadh Alotaibi" },
+      "category": "productivity",
+      "homepage": "https://riyadhalotaibi.github.io/ClaudeMax/"
+    }
+  ]
+}

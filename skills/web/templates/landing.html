@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!--
+  ClaudeMax - the all-in-one skill pack for Claude, by Riyadh Alotaibi
+  Copyright (c) 2026 Riyadh Alotaibi (https://github.com/RiyadhAlotaibi)
+  Licensed under the MIT License. See LICENSE in the project root.
+
+  Luxury landing page template. Put claudemax.css and claudemax.js next to
+  this file, then replace the sample brand "دار العود" and its content.
+  English site: set lang="en" dir="ltr" and translate the text.
+-->
+<html lang="ar" dir="rtl" data-theme="royal-gold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار العود - عطور فاخرة</title>
+<meta name="description" content="عطور شرقية فاخرة مصنوعة يدويا من أجود أنواع العود والورد الطائفي.">
+<meta property="og:title" content="دار العود - عطور فاخرة">
+<meta property="og:description" content="عطور شرقية فاخرة مصنوعة يدويا.">
+<meta name="theme-color" content="#0c0a07">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap">
+<link rel="stylesheet" href="claudemax.css">
+<style>
+  body { margin: 0; }
+
+  /* Header */
+  .nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: color-mix(in srgb, var(--cm-bg) 72%, transparent); border-bottom: 1px solid var(--cm-line); }
+  .nav .cm-container { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+  .logo { font-family: 'Aref Ruqaa', var(--cm-serif); font-size: 30px; line-height: 1; }
+  .logo b { color: var(--cm-accent); font-weight: 700; }
+  .nav-links { display: flex; gap: 28px; font-size: 15px; color: var(--cm-ink-2); }
+  .nav-links a:hover { color: var(--cm-accent); }
+  @media (max-width: 860px) { .nav-links { display: none; } }
+
+  /* Hero */
+  .hero { min-height: min(92vh, 900px); display: grid; align-items: center; background: var(--cm-grad); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .hero .cm-display { margin: 18px 0 40px; }
+  .hero .cm-row { margin-top: 34px; }
+  .bottle { position: relative; aspect-ratio: 4 / 5; border-radius: 40px; overflow: hidden;
+    background: radial-gradient(60% 50% at 50% 38%, color-mix(in srgb, var(--cm-accent) 55%, transparent), transparent 70%), var(--cm-surface);
+    border: 1px solid var(--cm-line); display: grid; place-items: center; }
+  .bottle svg { width: 58%; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .45)); }
+  .bottle .tag { position: absolute; inset-block-end: 22px; inset-inline-start: 22px; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .bottle { max-width: 420px; margin-inline: auto; width: 100%; } }
+
+  /* Trust strip */
+  .strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 48px; padding-block: 34px; color: var(--cm-muted); font-size: 15px; border-block: 1px solid var(--cm-line); }
+  .strip span::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--cm-accent); margin-inline-end: 10px; vertical-align: middle; }
+
+  /* Section heads */
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 44px; flex-wrap: wrap; }
+  .head .cm-h1 { margin: 12px 0 0; }
+
+  /* Features */
+  .feature .num { font-family: var(--cm-serif); font-size: 44px; color: var(--cm-accent); line-height: 1; }
+  .feature h3 { margin: 18px 0 8px; }
+  .feature p { margin: 0; color: var(--cm-muted); }
+
+  /* Products */
+  .product { padding: 0; overflow: hidden; }
+  .product .img { aspect-ratio: 1; display: grid; place-items: center; background: var(--cm-grad); }
+  .product .img svg { width: 42%; transition: transform .7s var(--cm-ease-out); }
+  .product:hover .img svg { transform: scale(1.08) rotate(-3deg); }
+  .product .info { padding: 20px 22px 24px; display: flex; justify-content: space-between; align-items: end; gap: 12px; }
+  .product h3 { margin: 0 0 4px; }
+  .price { font-weight: 700; color: var(--cm-accent); white-space: nowrap; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .stats .cm-kpi { text-align: center; background: color-mix(in srgb, var(--cm-surface) 80%, transparent); }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Testimonials */
+  .quote { font-family: var(--cm-serif); font-size: 22px; line-height: 1.7; margin: 0 0 18px; }
+  .who { color: var(--cm-muted); font-size: 14px; }
+
+  /* Pricing */
+  .plan { display: flex; flex-direction: column; gap: 14px; }
+  .plan .amount { font-family: var(--cm-serif); font-size: 52px; line-height: 1; }
+  .plan ul { list-style: none; padding: 0; margin: 6px 0 18px; display: grid; gap: 10px; color: var(--cm-ink-2); }
+  .plan li::before { content: ''; display: inline-block; width: 6px; height: 11px; border-right: 2px solid var(--cm-accent); border-bottom: 2px solid var(--cm-accent); transform: rotate(45deg) translateY(-3px); margin-inline: 4px 14px; }
+  .plan.featured { background: var(--cm-surface); border-color: var(--cm-accent); box-shadow: 0 0 0 1px var(--cm-accent), var(--cm-shadow-lg); }
+  .plan .cm-btn { margin-top: auto; }
+
+  /* FAQ */
+  .faq details { border-bottom: 1px solid var(--cm-line); padding: 22px 0; }
+  .faq summary { cursor: pointer; font-size: 19px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::after { content: '+'; color: var(--cm-accent); font-size: 26px; line-height: 1; transition: transform .3s var(--cm-ease); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq p { color: var(--cm-muted); margin: 12px 0 0; max-width: 70ch; }
+
+  /* Closing */
+  .closing { text-align: center; }
+  .closing .cm-display { margin: 14px auto 28px; max-width: 14ch; }
+  footer { padding-block: 40px; border-top: 1px solid var(--cm-line); color: var(--cm-muted); font-size: 14px; }
+  footer .cm-container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body class="cm">
+
+<header class="nav">
+  <div class="cm-container">
+    <a class="logo" href="#">دار <b>العود</b></a>
+    <nav class="nav-links" aria-label="القائمة الرئيسية">
+      <a href="#collection">المجموعة</a>
+      <a href="#story">قصتنا</a>
+      <a href="#plans">الاشتراكات</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <div class="cm-row">
+      <button class="cm-btn cm-btn-ghost cm-btn-sm" data-theme-switch aria-label="تغيير الألوان">الألوان</button>
+      <a class="cm-btn cm-btn-accent cm-btn-sm" href="#collection">تسوق الآن</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero cm-mesh">
+    <div class="cm-container hero-grid">
+      <div class="cm-stagger">
+        <span class="cm-eyebrow cm-reveal">مجموعة الشتاء 2026</span>
+        <h1 class="cm-display cm-reveal">عطر يحكي <em class="cm-shimmer">قصتك</em> قبل أن تتكلم</h1>
+        <p class="cm-lead cm-reveal">عود كمبودي معتق وورد طائفي، مزجت يدويا في دفعات صغيرة لتبقى معك من الصباح إلى آخر الليل.</p>
+        <div class="cm-row cm-reveal">
+          <a class="cm-btn cm-btn-gold cm-magnetic" href="#collection">اكتشف المجموعة</a>
+          <a class="cm-btn cm-btn-ghost" href="#story">قصتنا</a>
+        </div>
+      </div>
+      <div class="bottle cm-reveal">
+        <svg viewBox="0 0 120 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#3a2c10"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#3a2c10"/></linearGradient>
+            <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".5" stop-color="#fff1b8"/><stop offset="1" stop-color="#8a6a1c"/></linearGradient>
+          </defs>
+          <rect x="44" y="6" width="32" height="30" rx="6" fill="url(#cap)"/>
+          <rect x="50" y="34" width="20" height="14" fill="#8a6a1c"/>
+          <path d="M22 70 Q22 48 60 48 Q98 48 98 70 V176 Q98 194 80 194 H40 Q22 194 22 176 Z" fill="url(#glass)" opacity=".92"/>
+          <path d="M34 74 Q34 60 46 58 V182 Q34 180 34 170 Z" fill="#fff" opacity=".18"/>
+          <rect x="38" y="110" width="44" height="40" rx="4" fill="#0c0a07" opacity=".75"/>
+          <text x="60" y="136" text-anchor="middle" font-family="Aref Ruqaa, serif" font-size="14" fill="#d4af37">العود</text>
+        </svg>
+        <span class="cm-pill tag">إصدار محدود</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cm-container strip">
+    <span>شحن مجاني فوق 300 ريال</span><span>تغليف هدايا فاخر</span><span>دفع آمن ومدى وApple Pay</span><span>استرجاع خلال 14 يوما</span>
+  </div>
+
+  <section class="cm-section" id="story">
+    <div class="cm-container">
+      <div class="head">
+        <div><span class="cm-eyebrow">لماذا دار العود</span><h2 class="cm-h1">صنعة <em>تُشم</em> قبل أن تُرى</h2></div>
+        <p class="cm-lead cm-muted">ثلاثة أشياء لا نتنازل عنها في كل زجاجة.</p>
+      </div>
+      <div class="cm-grid cm-stagger" style="--cm-min: 280px">
+        <article class="cm-card feature cm-reveal"><div class="num">01</div><h3 class="cm-h3">مواد أصلية</h3><p>عود معتق من كمبوديا وورد من مزارع الطائف، بلا خامات صناعية رخيصة.</p></article>
+        <article class="cm-card feature cm-reveal"><div class="num">02</div><h3 class="cm-h3">ثبات طويل</h3><p>تركيز عال يدوم أكثر من 12 ساعة على البشرة وأيام على الملابس.</p></article>
+        <article class="cm-card feature cm-reveal"><div class="num">03</div><h3 class="cm-h3">دفعات صغيرة</h3><p>كل دفعة مرقمة ومعبأة يدويا، لتصلك كما خرجت من المعمل.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cm-section cm-surface" id="collection" style="border-radius: 0">
+    <div class="cm-container">
+      <div class="head">
+        <div><span class="cm-eyebrow">المجموعة</span><h2 class="cm-h1">الأكثر طلبا</h2></div>
+        <a class="cm-btn cm-btn-ghost" href="#">كل العطور</a>
+      </div>
+      <div class="cm-grid cm-stagger" style="--cm-min: 240px">
+        <article class="cm-card product cm-reveal"><div class="img"><svg viewBox="0 0 120 200" aria-hidden="true"><rect x="44" y="6" width="32" height="30" rx="6" fill="#d4af37"/><path d="M22 70 Q22 48 60 48 Q98 48 98 70 V176 Q98 194 80 194 H40 Q22 194 22 176 Z" fill="#6b4a1a"/></svg></div><div class="info"><div><h3 class="cm-h3">عود ملكي</h3><span class="cm-muted">100 مل</span></div><span class="price">890 ر.س</span></div></article>
+        <article class="cm-card product cm-reveal"><div class="img"><svg viewBox="0 0 120 200" aria-hidden="true"><rect x="44" y="6" width="32" height="30" rx="6" fill="#e8cf7a"/><path d="M22 70 Q22 48 60 48 Q98 48 98 70 V176 Q98 194 80 194 H40 Q22 194 22 176 Z" fill="#b83c60"/></svg></div><div class="info"><div><h3 class="cm-h3">ورد طائفي</h3><span class="cm-muted">75 مل</span></div><span class="price">640 ر.س</span></div></article>
+        <article class="cm-card product cm-reveal"><div class="img"><svg viewBox="0 0 120 200" aria-hidden="true"><rect x="44" y="6" width="32" height="30" rx="6" fill="#d4af37"/><path d="M22 70 Q22 48 60 48 Q98 48 98 70 V176 Q98 194 80 194 H40 Q22 194 22 176 Z" fill="#0f7a55"/></svg></div><div class="info"><div><h3 class="cm-h3">مسك أبيض</h3><span class="cm-muted">50 مل</span></div><span class="price">420 ر.س</span></div></article>
+        <article class="cm-card product cm-reveal"><div class="img"><svg viewBox="0 0 120 200" aria-hidden="true"><rect x="44" y="6" width="32" height="30" rx="6" fill="#f2d27a"/><path d="M22 70 Q22 48 60 48 Q98 48 98 70 V176 Q98 194 80 194 H40 Q22 194 22 176 Z" fill="#2a1a3a"/></svg></div><div class="info"><div><h3 class="cm-h3">ليل نجد</h3><span class="cm-muted">100 مل</span></div><span class="price">760 ر.س</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cm-section cm-mesh">
+    <div class="cm-container stats cm-stagger">
+      <div class="cm-kpi cm-reveal"><b data-count="48000">0</b><span>عميل سعيد</span></div>
+      <div class="cm-kpi cm-reveal"><b data-count="12">0</b><span>ساعة ثبات</span></div>
+      <div class="cm-kpi cm-reveal"><b data-count="27">0</b><span>عطرا حصريا</span></div>
+      <div class="cm-kpi cm-reveal"><b data-count="4.9">0</b><span>تقييم العملاء</span></div>
+    </div>
+  </section>
+
+  <section class="cm-section">
+    <div class="cm-container">
+      <div class="head"><div><span class="cm-eyebrow">آراء العملاء</span><h2 class="cm-h1">كلامهم <em>يكفي</em></h2></div></div>
+      <div class="cm-grid cm-stagger" style="--cm-min: 300px">
+        <figure class="cm-card cm-reveal" style="margin:0"><blockquote class="quote">أول عطر يسألني الناس عنه في كل مجلس. الثبات خرافي.</blockquote><figcaption class="who">عبدالله، الرياض</figcaption></figure>
+        <figure class="cm-card cm-reveal" style="margin:0"><blockquote class="quote">التغليف وحده هدية. وصل في يومين والرائحة أفخم من الصور.</blockquote><figcaption class="who">نورة، جدة</figcaption></figure>
+        <figure class="cm-card cm-reveal" style="margin:0"><blockquote class="quote">جربت عطورا عالمية كثيرة، ورد طائفي عندهم شيء ثاني.</blockquote><figcaption class="who">فهد، الدمام</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cm-section cm-surface" id="plans" style="border-radius: 0">
+    <div class="cm-container">
+      <div class="head"><div><span class="cm-eyebrow">الاشتراكات</span><h2 class="cm-h1">عطر جديد كل شهر</h2></div></div>
+      <div class="cm-grid cm-stagger" style="--cm-min: 280px">
+        <article class="cm-card plan cm-reveal"><h3 class="cm-h3">اكتشاف</h3><div class="amount">99 <small class="cm-muted" style="font-size:16px">ر.س شهريا</small></div><ul><li>عينة 10 مل كل شهر</li><li>بطاقة تعريف بالعطر</li><li>إلغاء في أي وقت</li></ul><a class="cm-btn cm-btn-ghost" href="#">اشترك</a></article>
+        <article class="cm-card plan featured cm-reveal"><span class="cm-pill" style="align-self:start">الأكثر اختيارا</span><h3 class="cm-h3">ذواقة</h3><div class="amount">249 <small class="cm-muted" style="font-size:16px">ر.س شهريا</small></div><ul><li>زجاجة 30 مل كل شهر</li><li>وصول مبكر للإصدارات</li><li>شحن مجاني دائما</li></ul><a class="cm-btn cm-btn-gold" href="#">اشترك</a></article>
+        <article class="cm-card plan cm-reveal"><h3 class="cm-h3">ملكي</h3><div class="amount">590 <small class="cm-muted" style="font-size:16px">ر.س شهريا</small></div><ul><li>زجاجة 100 مل كل شهر</li><li>نقش الاسم على الزجاجة</li><li>استشارة عطرية خاصة</li></ul><a class="cm-btn cm-btn-ghost" href="#">اشترك</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cm-section" id="faq">
+    <div class="cm-container faq" style="max-width: 860px">
+      <span class="cm-eyebrow">أسئلة شائعة</span>
+      <h2 class="cm-h1" style="margin:12px 0 24px">قبل أن تطلب</h2>
+      <details><summary>كم يستغرق التوصيل؟</summary><p>يومان إلى ثلاثة داخل المملكة، ونفس اليوم في الرياض للطلبات قبل الساعة 12 ظهرا.</p></details>
+      <details><summary>هل العطور أصلية؟</summary><p>نعم، كل الخامات موثقة المصدر، وكل زجاجة تحمل رقم دفعة يمكنك التحقق منه.</p></details>
+      <details><summary>هل يمكنني الاسترجاع؟</summary><p>خلال 14 يوما إذا كانت الزجاجة مغلقة بغلافها الأصلي.</p></details>
+    </div>
+  </section>
+
+  <div class="cm-wave is-moving" aria-hidden="true"></div>
+  <section class="cm-section cm-flow closing" style="padding-top: 40px">
+    <div class="cm-container">
+      <span class="cm-eyebrow">عرض الافتتاح</span>
+      <h2 class="cm-display">خصم 15% على <em>أول</em> طلب</h2>
+      <a class="cm-btn cm-btn-accent cm-magnetic" href="#collection">ابدأ الآن</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cm-container">
+    <span>جميع الحقوق محفوظة 2026 دار العود</span>
+    <span>صمم بواسطة ClaudeMax</span>
+  </div>
+</footer>
+
+<script src="claudemax.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "description": "ClaudeMax welcome: greets as Riyadh AI on first run and keeps the router active.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/welcome.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

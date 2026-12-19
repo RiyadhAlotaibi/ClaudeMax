@@ -1,0 +1,25 @@
+{
+  "name": "claudemax-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClaudeMax video starter by Riyadh Alotaibi: a luxury promo in three formats, built with Remotion",
+  "license": "MIT",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Promo out/promo.mp4",
+    "render:square": "remotion render Promo out/square.mp4 --props={\"format\":\"square\"}",
+    "render:story": "remotion render Promo out/story.mp4 --props={\"format\":\"story\"}",
+    "still": "remotion still Promo out/frame.png --frame=60"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

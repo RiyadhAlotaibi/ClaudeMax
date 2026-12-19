@@ -1,0 +1,67 @@
+# ClaudeMax - the all-in-one skill pack for Claude, by Riyadh Alotaibi
+# Copyright (c) 2026 Riyadh Alotaibi (https://github.com/RiyadhAlotaibi)
+# Licensed under the MIT License. See LICENSE in the project root.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Validate playbooks, skills and JSON
+        run: node scripts/validate.mjs
+      - name: Library search works
+        run: |
+          node scripts/library.mjs search "rust cli" | grep -q lang-rust
+          node scripts/library.mjs stats
+      - name: Welcome hook prints valid JSON
+        run: HOME="$RUNNER_TEMP" node hooks/welcome.mjs | node -e "JSON.parse(require('fs').readFileSync(0,'utf8'))"
+      - name: Profiles script round trip
+        run: |
+          export HOME="$RUNNER_TEMP/home" USERPROFILE="$RUNNER_TEMP/home"
+          mkdir -p "$HOME"
+          node skills/profiles/scripts/profiles.mjs add Riyadh
+          node skills/profiles/scripts/profiles.mjs add Tamim
+          node skills/profiles/scripts/profiles.mjs apply
+          grep -q "claudemax:profiles:start" "$HOME/.claude/CLAUDE.md"
+      - name: Report renders
+        run: |
+          printf '# Test report\n\n```kpi\nScore: 98\n```\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n' > "$RUNNER_TEMP/t.md"
+          node skills/reports/scripts/report.mjs "$RUNNER_TEMP/t.md" --out "$RUNNER_TEMP/t.html"
+          grep -q "cm-kpi" "$RUNNER_TEMP/t.html"
+      - name: Fonts CSS
+        run: node skills/fonts/scripts/fonts.mjs css riyadhshop | grep -q "Instrument+Serif"
+      - name: Site builds
+        run: node scripts/build-site.mjs
+
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Parse every PowerShell script
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
+            if ($errors) { $bad++; $errors | ForEach-Object { Write-Host "$($_.Extent.File):$($_.Extent.StartLineNumber) $($_.Message)" } }
+          }
+          if ($bad) { exit 1 }
+      - name: Read-only health check runs
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File skills/pc-care/scripts/pc-health.ps1 -Json | ConvertFrom-Json | Select-Object computer, score
+          powershell -NoProfile -ExecutionPolicy Bypass -File skills/pc-care/scripts/storage-clean.ps1 -Targets UserTemp -Json | ConvertFrom-Json | Select-Object mode, reclaimableMB

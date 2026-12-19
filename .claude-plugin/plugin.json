@@ -1,0 +1,36 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "claudemax",
+  "displayName": "ClaudeMax by Riyadh AI",
+  "version": "1.0.0",
+  "description": "The all-in-one skill pack by Riyadh Alotaibi: 20 core skills and a library of 840+ playbooks for coding in 116 languages, premium web design, luxury animation, video, fonts, palettes, reports, PC care, browser and device control, and per-person workspaces.",
+  "author": {
+    "name": "Riyadh Alotaibi",
+    "url": "https://github.com/RiyadhAlotaibi"
+  },
+  "homepage": "https://riyadhalotaibi.github.io/ClaudeMax/",
+  "repository": "https://github.com/RiyadhAlotaibi/ClaudeMax",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "design",
+    "animation",
+    "video",
+    "arabic",
+    "fonts",
+    "automation",
+    "security",
+    "pc-care",
+    "reports"
+  ],
+  "network": {
+    "hosts": [
+      "fonts.googleapis.com",
+      "fonts.gstatic.com",
+      "www.virustotal.com",
+      "github.com",
+      "api.github.com",
+      "registry.npmjs.org"
+    ]
+  }
+}
